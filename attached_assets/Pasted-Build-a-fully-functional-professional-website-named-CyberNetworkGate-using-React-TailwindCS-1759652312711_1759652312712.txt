@@ -1,0 +1,107 @@
+Build a fully functional, professional website named **CyberNetworkGate** using **React + TailwindCSS**.
+
+The website should be a responsive Course Listing platform inspired by Coursera and GPM Tech Train, focusing on IT, Cybersecurity, and Networking courses.
+
+---
+
+✅ **Core Requirements:**
+1. **Signup Page**  
+   - Fields: Name, Gmail, Country Code, Contact Number.  
+   - After signup → Redirect to Course Listing Page.
+
+2. **Header / Navigation Bar**
+   - Left: Logo “CyberNetworkGate”.
+   - Center: Search bar “What do you want to learn?”.
+   - Menu items:
+     - Home  
+     - Online Courses  
+     - Offline Courses  
+     - Virtual Lab for Networking  
+     - Price/Plan  
+     - Contact  
+     - FAQ  
+   - Right:  
+     - Login / Profile button  
+     - My Courses (Cart icon)
+
+3. **Hero Section**
+   - Title: “Active Courses”
+   - Subtitle: “Master IT, Security & Cloud Technologies”
+   - Gradient or abstract background.
+
+4. **Course Grid Page**
+   - Responsive grid (3 columns desktop, 1 column mobile).
+   - Each course card must include:
+     - Thumbnail image
+     - Provider logo (Cisco, Palo Alto, etc.)
+     - Course title
+     - Instructor name
+     - Star rating
+     - Price (with discount option)
+     - Hover animation (shadow + scale)
+     - “Enroll / Buy Now” button → opens payment modal
+     - Optional badges (“Top Selling”, “New”, “Discount”)
+   - Pagination or Load More button at bottom.
+
+   Courses to include:
+   - Cisco CCNA  
+   - Cisco CCNP  
+   - Cisco Security Essentials  
+   - Palo Alto Networks  
+   - Check Point  
+   - Fortinet NSE  
+   - FortiGate Firewall
+
+5. **Each Course Page**
+   - Banner + Course Title
+   - Instructor info
+   - Full syllabus / modules
+   - Price + Buy button (with payment modal)
+   - Reviews & FAQs
+   - Local video/audio player
+     - Tamil & English **audio/video files hosted locally**
+     - Example paths:
+       - `/public/assets/videos/ccna_tamil.mp4`
+       - `/public/assets/videos/ccna_english.mp4`
+   - “Start Learning” button
+
+6. **Virtual Lab Page**
+   - Mock networking lab UI with buttons:
+     - “Start Lab”
+     - “Launch VM”
+     - “Practice Firewall Config”
+
+7. **Payment Flow**
+   - Payment modal placeholder (Stripe/PayPal style)
+   - Flow: Buy → Confirm → Redirect to course detail page.
+
+8. **Other Pages**
+   - Login page
+   - Offline Courses page
+   - Price Plan page
+   - Contact page
+   - FAQ page
+
+9. **Footer**
+   - Quick Links: About, Privacy Policy, Terms, Contact
+   - Contact info: Email, Phone
+   - Social icons
+   - Copyright © CyberNetworkGate
+
+---
+
+✅ **Additional Notes**
+- English-only text content (no translation).  
+- Videos & audio can be bilingual (Tamil + English).  
+- Use **React Router** for navigation between pages.  
+- Reusable CourseCard component.  
+- Clean, modern UI with accent color **blue**.  
+- Fully responsive (mobile-first).  
+- Each button should properly navigate to its corresponding page.  
+- Include working pagination & payment modal placeholders.  
+- Prevent video downloads via front-end hooks if possible.
+
+---
+
+**Deliverable:**  
+Full React + Tailwind project ready to run on Replit, with all routes, components, and 6 separate course detail pages.
