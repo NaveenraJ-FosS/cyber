@@ -1,0 +1,176 @@
+Requirements
+1. Page Entry / Signup
+
+User signs up with: Name, Gmail, Country Code, Contact Number.
+
+After signup → redirected to Courses Listing Page.
+
+Login Page:
+
+No navigation bar or categories.
+
+Only login form visible.
+
+After successful login → user redirected to course listing.
+
+2. Header / Navigation
+
+Logo on left.
+
+Search bar: “What do you want to learn?”
+
+Menu items:
+
+Online Courses
+
+Offline Courses ✅
+
+Virtual Lab for Networking ✅
+
+Price/Plan
+
+Contact
+
+FAQ
+
+Right side:
+
+User Profile/Login button
+
+My Courses / Cart icon
+
+Language Switcher: Tamil / English ✅
+
+Remove: any “Running location” or map location elements.
+
+3. Hero Section
+
+Title: “Active Courses”
+
+Subtitle: “Master IT, Security & Cloud Technologies”
+
+Background: gradient or abstract graphics
+
+4. Filter / Sort Bar
+
+Dropdown filters: Category, Language (Course Language), Difficulty
+
+Sorting options: Newest, Top Selling, Price: Low → High
+
+5. Course Cards Grid
+
+Responsive grid (2–3 columns desktop, 1 column mobile)
+
+Card includes:
+
+Thumbnail
+
+Provider logo (Cisco, Palo Alto, etc.)
+
+Course title
+
+Short description / Instructor name
+
+Price (in Indian Rupees ₹, not USD) ✅
+
+Enroll / Buy Now → Payment Gateway ✅
+
+Number of Students: Leave blank by default; show count only after purchases ✅
+
+Hover effects: shadow + scale
+
+Blank review stars (no filled stars by default) ✅
+
+6. Payment Gateway ✅
+
+Each course card has a Buy Now button.
+
+Opens a payment modal supporting:
+
+Credit Card,
+
+EMI,
+
+Google Pay (GPay) ✅
+
+Flow: Select → Checkout → Confirmation → Redirect to Course Detail Page.
+
+7. Separate Course Pages ✅
+
+Each course links to its Course Detail Page, which includes:
+
+Banner + title
+
+Instructor info
+
+Full syllabus / modules
+
+Price (₹) + Buy button
+
+Reviews (with blank stars)
+
+“Start Learning” (post-payment) button
+
+Back to Courses → should be bold ✅
+
+Courses to Include:
+
+CCNA Networking Fundamentals ✅
+
+Checkpoint Security Administrator ✅
+
+CCNP Advanced Networking ✅
+
+Additional Features:
+
+For each course, owner can upload two videos:
+
+One in English, one in Tamil.
+
+When user switches language, it automatically loads the video for that language. ✅
+
+Separate video options for each course:
+
+“Course in English”
+
+“Course in Tamil”
+
+With reference screenshot / thumbnail.
+
+8. Virtual Lab for Networking ✅
+
+Separate Virtual Lab Page with mock lab environment UI.
+
+Elements:
+
+“Start PC” button (replaces “Start Lab”) ✅
+
+“Virtual PC” section (replaces “Launch your personal networking lab instance”) ✅
+
+“EVE-NG” label (replaces “Access pre-configured network VMs”) ✅
+
+9. Language Support ✅
+
+Global Language Switcher (Tamil / English) in header.
+
+All text (menus, hero titles, course details) switch dynamically using react-i18next.
+
+Default language: English.
+
+In every course page and in home (dev/home) → include both Tamil & English options for content. ✅
+
+10. Pagination / Load More
+
+Add pagination or “Load More” button.
+
+11. Footer
+
+Quick links: About, Privacy Policy, Terms, Contact.
+
+Contact info:
+
+Email
+
+Phone
+
+Remove location section.

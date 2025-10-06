@@ -108,7 +108,7 @@ export default function PaymentModal({ isOpen, onClose, course }: PaymentModalPr
           <div className="bg-muted rounded-lg p-4">
             <div className="flex justify-between items-center">
               <span className="font-semibold" data-testid="modal-course-name">{course.title}</span>
-              <span className="text-xl font-bold" data-testid="modal-course-price">${course.price}</span>
+              <span className="text-xl font-bold" data-testid="modal-course-price">₹{course.price}</span>
             </div>
           </div>
         </div>
@@ -223,11 +223,18 @@ export default function PaymentModal({ isOpen, onClose, course }: PaymentModalPr
           </form>
         </Form>
 
-        <div className="flex items-center justify-center space-x-4 pt-4">
-          <FaCcVisa className="text-3xl text-muted-foreground" />
-          <FaCcMastercard className="text-3xl text-muted-foreground" />
-          <FaCcAmex className="text-3xl text-muted-foreground" />
-          <FaCcPaypal className="text-3xl text-muted-foreground" />
+        <div className="pt-4">
+          <p className="text-center text-sm text-muted-foreground mb-3">Payment Options</p>
+          <div className="flex items-center justify-center space-x-4">
+            <FaCcVisa className="text-3xl text-muted-foreground" />
+            <FaCcMastercard className="text-3xl text-muted-foreground" />
+            <FaCcAmex className="text-3xl text-muted-foreground" />
+            <FaCcPaypal className="text-3xl text-muted-foreground" />
+          </div>
+          <div className="flex items-center justify-center space-x-4 mt-3">
+            <div className="text-sm bg-muted px-3 py-1 rounded">EMI Available</div>
+            <div className="text-sm bg-muted px-3 py-1 rounded">GPay</div>
+          </div>
         </div>
       </DialogContent>
     </Dialog>

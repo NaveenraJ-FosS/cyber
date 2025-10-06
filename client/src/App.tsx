@@ -21,23 +21,69 @@ import NotFound from "@/pages/not-found";
 function Router() {
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-1">
-        <Switch>
-          <Route path="/" component={SignupPage} />
-          <Route path="/home" component={HomePage} />
-          <Route path="/login" component={LoginPage} />
-          <Route path="/course/:courseId" component={CourseDetailPage} />
-          <Route path="/virtual-lab" component={VirtualLabPage} />
-          <Route path="/offline-courses" component={OfflineCoursesPage} />
-          <Route path="/pricing" component={PricingPage} />
-          <Route path="/contact" component={ContactPage} />
-          <Route path="/faq" component={FAQPage} />
-          <Route path="/my-courses" component={MyCoursesPage} />
-          <Route component={NotFound} />
-        </Switch>
-      </main>
-      <Footer />
+      <Switch>
+        <Route path="/" component={SignupPage} />
+        <Route path="/login" component={LoginPage} />
+        <Route path="/home">
+          <>
+            <Header />
+            <HomePage />
+            <Footer />
+          </>
+        </Route>
+        <Route path="/course/:courseId">
+          {(params) => (
+            <>
+              <Header />
+              <CourseDetailPage />
+              <Footer />
+            </>
+          )}
+        </Route>
+        <Route path="/virtual-lab">
+          <>
+            <Header />
+            <VirtualLabPage />
+            <Footer />
+          </>
+        </Route>
+        <Route path="/offline-courses">
+          <>
+            <Header />
+            <OfflineCoursesPage />
+            <Footer />
+          </>
+        </Route>
+        <Route path="/pricing">
+          <>
+            <Header />
+            <PricingPage />
+            <Footer />
+          </>
+        </Route>
+        <Route path="/contact">
+          <>
+            <Header />
+            <ContactPage />
+            <Footer />
+          </>
+        </Route>
+        <Route path="/faq">
+          <>
+            <Header />
+            <FAQPage />
+            <Footer />
+          </>
+        </Route>
+        <Route path="/my-courses">
+          <>
+            <Header />
+            <MyCoursesPage />
+            <Footer />
+          </>
+        </Route>
+        <Route component={NotFound} />
+      </Switch>
     </div>
   );
 }

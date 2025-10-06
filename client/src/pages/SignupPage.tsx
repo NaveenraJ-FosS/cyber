@@ -67,7 +67,7 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="min-h-screen gradient-hero py-16 flex items-center justify-center">
+    <div className="min-h-screen gradient-hero py-16 flex items-center justify-center relative">
       <div className="max-w-md w-full mx-4">
         <Card className="shadow-xl">
           <CardHeader className="text-center">

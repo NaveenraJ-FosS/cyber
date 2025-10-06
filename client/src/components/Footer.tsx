@@ -82,10 +82,6 @@ export default function Footer() {
                 <Phone className="h-4 w-4 mr-2" />
                 +91 98765 43210
               </li>
-              <li className="flex items-center text-background/70">
-                <MapPin className="h-4 w-4 mr-2" />
-                Chennai, Tamil Nadu
-              </li>
             </ul>
           </div>
         </div>

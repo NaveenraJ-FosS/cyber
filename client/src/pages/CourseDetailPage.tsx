@@ -69,7 +69,7 @@ export default function CourseDetailPage() {
             <div>
               <Button 
                 variant="ghost" 
-                className="text-primary-foreground hover:bg-primary-foreground/20 mb-4"
+                className="text-primary-foreground hover:bg-primary-foreground/20 mb-4 font-bold"
                 onClick={() => setLocation('/home')}
                 data-testid="back-button"
               >
@@ -122,12 +122,12 @@ export default function CourseDetailPage() {
             <div className="bg-card text-foreground rounded-lg p-6 shadow-xl">
               <div className="mb-6">
                 <div className="text-3xl font-bold mb-2" data-testid="course-price">
-                  ${course.price}
+                  ₹{course.price}
                 </div>
                 {course.originalPrice && (
                   <>
                     <div className="text-muted-foreground line-through" data-testid="course-original-price">
-                      ${course.originalPrice}
+                      ₹{course.originalPrice}
                     </div>
                     <Badge variant="secondary" className="mt-2">
                       {Math.round((1 - parseFloat(course.price) / parseFloat(course.originalPrice)) * 100)}% OFF - Limited Time

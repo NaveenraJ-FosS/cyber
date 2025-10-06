@@ -216,11 +216,11 @@ export default function MyCoursesPage() {
                             <div className="text-right flex items-center space-x-4">
                               <div>
                                 <p className="font-bold text-lg" data-testid={`cart-price-${index}`}>
-                                  ${item.course?.price}
+                                  ₹{item.course?.price}
                                 </p>
                                 {item.course?.originalPrice && (
                                   <p className="text-sm text-muted-foreground line-through">
-                                    ${item.course.originalPrice}
+                                    ₹{item.course.originalPrice}
                                   </p>
                                 )}
                               </div>
@@ -255,21 +255,21 @@ export default function MyCoursesPage() {
                           <div className="flex justify-between">
                             <span className="text-muted-foreground">Subtotal</span>
                             <span className="font-semibold" data-testid="subtotal">
-                              ${(calculateTotal() + calculateDiscount()).toFixed(2)}
+                              ₹{(calculateTotal() + calculateDiscount()).toFixed(2)}
                             </span>
                           </div>
                           {calculateDiscount() > 0 && (
                             <div className="flex justify-between">
                               <span className="text-muted-foreground">Discount</span>
                               <span className="font-semibold text-green-600" data-testid="discount">
-                                -${calculateDiscount().toFixed(2)}
+                                -₹{calculateDiscount().toFixed(2)}
                               </span>
                             </div>
                           )}
                           <div className="border-t border-border pt-3 flex justify-between">
                             <span className="font-bold">Total</span>
                             <span className="font-bold text-2xl" data-testid="total">
-                              ${calculateTotal().toFixed(2)}
+                              ₹{calculateTotal().toFixed(2)}
                             </span>
                           </div>
                         </div>

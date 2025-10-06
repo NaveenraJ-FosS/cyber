@@ -40,7 +40,7 @@ export default function VirtualLabPage() {
               <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
                 <Play className="w-8 h-8 text-primary" />
               </div>
-              <CardTitle>Start Lab Environment</CardTitle>
+              <CardTitle>Virtual PC</CardTitle>
               <CardDescription>Launch your personal networking lab instance</CardDescription>
             </CardHeader>
             <CardContent>
@@ -49,7 +49,7 @@ export default function VirtualLabPage() {
                 className="w-full" 
                 data-testid="button-start-lab"
               >
-                Start Lab
+                Start PC
               </Button>
             </CardContent>
           </Card>
@@ -59,7 +59,7 @@ export default function VirtualLabPage() {
               <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mb-4">
                 <Server className="w-8 h-8 text-accent" />
               </div>
-              <CardTitle>Launch Virtual Machine</CardTitle>
+              <CardTitle>EVE-NG</CardTitle>
               <CardDescription>Access pre-configured network VMs</CardDescription>
             </CardHeader>
             <CardContent>

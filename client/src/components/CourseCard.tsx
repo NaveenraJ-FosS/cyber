@@ -123,7 +123,7 @@ export default function CourseCard({ course, onPayment }: CourseCardProps) {
             {[...Array(5)].map((_, i) => (
               <Star 
                 key={i} 
-                className={`w-4 h-4 ${i < Math.floor(parseFloat(course.rating)) ? 'fill-current' : ''}`}
+                className="w-4 h-4"
               />
             ))}
           </div>
@@ -140,12 +140,12 @@ export default function CourseCard({ course, onPayment }: CourseCardProps) {
         <div className="flex items-center justify-between mb-4">
           <div>
             <span className="text-2xl font-bold text-foreground" data-testid={`price-${course.id}`}>
-              ${course.price}
+              ₹{course.price}
             </span>
             {course.originalPrice && (
               <>
                 <span className="text-sm text-muted-foreground line-through ml-2" data-testid={`original-price-${course.id}`}>
-                  ${course.originalPrice}
+                  ₹{course.originalPrice}
                 </span>
                 <span className="text-accent font-semibold ml-2" data-testid={`discount-${course.id}`}>
                   {discount}% OFF
