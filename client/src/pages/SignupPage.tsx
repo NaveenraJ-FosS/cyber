@@ -49,7 +49,7 @@ export default function SignupPage() {
       setCurrentUser(data.user);
       toast({
         title: "Account Created Successfully!",
-        description: "Welcome to CyberNetworkGate. Redirecting to courses...",
+        description: "Welcome to CyberNetworking. Redirecting to courses...",
       });
       setLocation('/home');
     },

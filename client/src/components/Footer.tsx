@@ -12,7 +12,7 @@ export default function Footer() {
               <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
                 <Shield className="h-6 w-6 text-primary-foreground" />
               </div>
-              <span className="text-xl font-bold">CyberNetworkGate</span>
+              <span className="text-xl font-bold">CyberNetworking</span>
             </div>
             <p className="text-background/70 text-sm">
               Master IT, Security & Cloud Technologies with expert-led courses.
@@ -88,7 +88,7 @@ export default function Footer() {
 
         <div className="border-t border-background/20 pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-background/70 text-sm mb-4 md:mb-0">
-            © 2024 CyberNetworkGate. All rights reserved.
+            © 2024 CyberNetworking. All rights reserved.
           </p>
           <div className="flex space-x-4">
             <a

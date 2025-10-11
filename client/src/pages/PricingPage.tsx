@@ -235,7 +235,7 @@ export default function PricingPage() {
         <div className="text-center mt-12 p-8 bg-primary/5 rounded-lg">
           <h3 className="text-2xl font-bold mb-4">Ready to Start Learning?</h3>
           <p className="text-muted-foreground mb-6">
-            Join thousands of professionals advancing their careers with CyberNetworkGate
+            Join thousands of professionals advancing their careers with CyberNetworking
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" data-testid="cta-start-trial">

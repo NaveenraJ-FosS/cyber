@@ -1,8 +1,8 @@
-# CyberNetworkGate - Course Listing Platform
+# CyberNetworking - Course Listing Platform
 
 ## Overview
 
-CyberNetworkGate is a responsive course listing and enrollment platform focused on IT, Cybersecurity, and Networking courses. Built with React, TypeScript, and Express, the platform offers a comprehensive learning experience with features for browsing courses, user authentication, shopping cart functionality, and enrollment management. The application follows a monorepo structure with shared schemas between client and server, using Drizzle ORM for database management with PostgreSQL.
+CyberNetworking is a responsive course listing and enrollment platform focused on IT, Cybersecurity, and Networking courses. Built with React, TypeScript, and Express, the platform offers a comprehensive learning experience with features for browsing courses, user authentication, shopping cart functionality, and enrollment management. The application follows a monorepo structure with shared schemas between client and server, using Drizzle ORM for database management with PostgreSQL.
 
 ## User Preferences
 
