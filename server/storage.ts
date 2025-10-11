@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Course, type Enrollment, type CartItem, type InsertEnrollmentSchema, type InsertCartItemSchema } from "@shared/schema";
+import { type User, type InsertUser, type Course, type Enrollment, type CartItem, type CourseModule, type ModuleProgress } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -21,6 +21,14 @@ export interface IStorage {
   getCartItems(userId: string): Promise<CartItem[]>;
   removeFromCart(userId: string, courseId: string): Promise<void>;
   clearCart(userId: string): Promise<void>;
+  
+  // Course Module operations
+  getCourseModules(courseId: string): Promise<CourseModule[]>;
+  getModule(moduleId: string): Promise<CourseModule | undefined>;
+  
+  // Module Progress operations
+  updateModuleProgress(progress: { userId: string; moduleId: string; completed: boolean }): Promise<ModuleProgress>;
+  getUserModuleProgress(userId: string, courseId: string): Promise<ModuleProgress[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -28,15 +36,20 @@ export class MemStorage implements IStorage {
   private courses: Map<string, Course>;
   private enrollments: Map<string, Enrollment>;
   private cartItems: Map<string, CartItem>;
+  private courseModules: Map<string, CourseModule>;
+  private moduleProgress: Map<string, ModuleProgress>;
 
   constructor() {
     this.users = new Map();
     this.courses = new Map();
     this.enrollments = new Map();
     this.cartItems = new Map();
+    this.courseModules = new Map();
+    this.moduleProgress = new Map();
     
     // Initialize with course data
     this.initializeCourses();
+    this.initializeModules();
   }
 
   private initializeCourses() {
@@ -329,6 +342,7 @@ export class MemStorage implements IStorage {
     const user: User = { 
       ...insertUser, 
       id, 
+      password: insertUser.password ?? null,
       createdAt: new Date() 
     };
     this.users.set(id, user);
@@ -392,6 +406,125 @@ export class MemStorage implements IStorage {
       ([_, item]) => item.userId === userId
     );
     userItems.forEach(([id, _]) => this.cartItems.delete(id));
+  }
+
+  private initializeModules() {
+    const allCourses = Array.from(this.courses.keys());
+    
+    allCourses.forEach(courseId => {
+      for (let i = 1; i <= 20; i++) {
+        const moduleId = `${courseId}-module-${i}`;
+        const module: CourseModule = {
+          id: moduleId,
+          courseId: courseId,
+          moduleNumber: i,
+          title: `Module ${i}: ${this.getModuleTitle(courseId, i)}`,
+          videoPathEnglish: `/assets/videos/${courseId}/module${i}_en.mp4`,
+          videoPathTamil: `/assets/videos/${courseId}/module${i}_ta.mp4`,
+          duration: `${15 + Math.floor(Math.random() * 30)} min`
+        };
+        this.courseModules.set(moduleId, module);
+      }
+    });
+  }
+
+  private getModuleTitle(courseId: string, moduleNumber: number): string {
+    const titles: Record<string, string[]> = {
+      'ccna': [
+        'Introduction to Networking', 'OSI Model Deep Dive', 'TCP/IP Fundamentals', 'IP Addressing Basics',
+        'Subnetting Techniques', 'Router Basics', 'Switch Configuration', 'VLAN Implementation',
+        'Inter-VLAN Routing', 'Routing Protocols Overview', 'RIP Configuration', 'OSPF Fundamentals',
+        'EIGRP Setup', 'ACL Implementation', 'NAT Configuration', 'WAN Technologies',
+        'Network Security Basics', 'Troubleshooting Methods', 'IPv6 Introduction', 'CCNA Exam Preparation'
+      ],
+      'ccnp': [
+        'CCNP Overview', 'Advanced Routing Concepts', 'EIGRP Advanced', 'OSPF Advanced',
+        'BGP Fundamentals', 'Route Redistribution', 'Path Control', 'Enterprise Network Design',
+        'Layer 3 Redundancy', 'Infrastructure Services', 'Network Assurance', 'Infrastructure Automation',
+        'SD-Access Fundamentals', 'SD-WAN Overview', 'Network Programmability', 'Python for Network Engineers',
+        'REST APIs', 'NETCONF/RESTCONF', 'Troubleshooting Complex Networks', 'CCNP Exam Tips'
+      ],
+      'cisco-security': [
+        'Security Fundamentals', 'Network Security Concepts', 'AAA Overview', 'Firewall Technologies',
+        'ASA Configuration', 'VPN Fundamentals', 'Site-to-Site VPN', 'Remote Access VPN',
+        'IPS/IDS Systems', 'Threat Detection', 'Security Policies', 'Access Control',
+        'Cryptography Basics', 'PKI Infrastructure', 'Email Security', 'Web Security',
+        'Endpoint Protection', 'Security Monitoring', 'Incident Response', 'Security Best Practices'
+      ],
+      'palo-alto': [
+        'NGFW Introduction', 'Palo Alto Architecture', 'Initial Configuration', 'Security Policies',
+        'NAT Implementation', 'App-ID Technology', 'User-ID Features', 'Content-ID Overview',
+        'Threat Prevention', 'URL Filtering', 'SSL Decryption', 'VPN Configuration',
+        'GlobalProtect Setup', 'High Availability', 'Panorama Management', 'Logging & Reporting',
+        'Advanced Features', 'WildFire Integration', 'Troubleshooting', 'Best Practices'
+      ],
+      'checkpoint': [
+        'Check Point Overview', 'Architecture Components', 'SmartConsole Basics', 'Security Gateway',
+        'Security Management', 'Policy Installation', 'NAT Configuration', 'VPN Communities',
+        'Remote Access VPN', 'Advanced VPN', 'Threat Prevention', 'IPS Configuration',
+        'Application Control', 'URL Filtering', 'Anti-Bot & Anti-Virus', 'Identity Awareness',
+        'ClusterXL', 'Logging & Monitoring', 'Troubleshooting Tools', 'Check Point Best Practices'
+      ],
+      'fortinet-nse': [
+        'Fortinet Overview', 'Security Fabric Concept', 'FortiGate Architecture', 'Basic Configuration',
+        'Security Policies', 'NAT & Virtual IPs', 'User Authentication', 'SSL VPN',
+        'IPsec VPN', 'High Availability', 'Routing Fundamentals', 'FortiGuard Services',
+        'Web Filtering', 'Application Control', 'IPS Configuration', 'Antivirus Setup',
+        'Logging & Reporting', 'FortiAnalyzer', 'NSE Certification Path', 'Exam Preparation'
+      ],
+      'fortigate': [
+        'FortiGate Introduction', 'Initial Setup', 'Interface Configuration', 'Routing Setup',
+        'Policy Objects', 'IPv4 Policies', 'IPv6 Policies', 'NAT Techniques',
+        'SSL-VPN Configuration', 'IPsec VPN Setup', 'SD-WAN Features', 'Security Profiles',
+        'Web Filtering', 'Application Control', 'IPS & Antivirus', 'SSL Inspection',
+        'HA Configuration', 'Logging Setup', 'Performance Tuning', 'Advanced Troubleshooting'
+      ]
+    };
+    
+    return titles[courseId]?.[moduleNumber - 1] || `Advanced Topic ${moduleNumber}`;
+  }
+
+  async getCourseModules(courseId: string): Promise<CourseModule[]> {
+    return Array.from(this.courseModules.values())
+      .filter(m => m.courseId === courseId)
+      .sort((a, b) => a.moduleNumber - b.moduleNumber);
+  }
+
+  async getModule(moduleId: string): Promise<CourseModule | undefined> {
+    return this.courseModules.get(moduleId);
+  }
+
+  async updateModuleProgress(progress: { userId: string; moduleId: string; completed: boolean }): Promise<ModuleProgress> {
+    const existingProgress = Array.from(this.moduleProgress.values()).find(
+      p => p.userId === progress.userId && p.moduleId === progress.moduleId
+    );
+
+    if (existingProgress) {
+      existingProgress.completed = progress.completed;
+      existingProgress.lastWatchedAt = new Date();
+      return existingProgress;
+    }
+
+    const id = randomUUID();
+    const newProgress: ModuleProgress = {
+      id,
+      userId: progress.userId,
+      moduleId: progress.moduleId,
+      completed: progress.completed,
+      lastWatchedAt: new Date()
+    };
+    this.moduleProgress.set(id, newProgress);
+    return newProgress;
+  }
+
+  async getUserModuleProgress(userId: string, courseId: string): Promise<ModuleProgress[]> {
+    const courseModuleIds = Array.from(this.courseModules.values())
+      .filter(m => m.courseId === courseId)
+      .map(m => m.id);
+    
+    return Array.from(this.moduleProgress.values()).filter(
+      p => p.userId === userId && courseModuleIds.includes(p.moduleId)
+    );
   }
 }
 

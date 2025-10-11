@@ -15,7 +15,6 @@ import {
   Award,
   ArrowLeft 
 } from 'lucide-react';
-import VideoPlayer from '../components/VideoPlayer';
 import PaymentModal from '../components/PaymentModal';
 import { useState } from 'react';
 import type { Course } from '@shared/schema';
@@ -26,7 +25,7 @@ export default function CourseDetailPage() {
   const courseId = params.courseId as string;
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
 
-  const { data: course, isLoading } = useQuery({
+  const { data: course, isLoading } = useQuery<Course>({
     queryKey: ['/api/courses', courseId],
     enabled: !!courseId,
   });
@@ -186,12 +185,25 @@ export default function CourseDetailPage() {
               </CardContent>
             </Card>
 
-            {/* Video Player */}
-            <VideoPlayer 
-              tamilVideoPath={course.videoPathTamil}
-              englishVideoPath={course.videoPathEnglish}
-              courseName={course.title}
-            />
+            {/* Course Preview */}
+            <Card className="mb-8">
+              <CardContent className="p-6">
+                <div className="bg-muted rounded-lg aspect-video flex items-center justify-center mb-4">
+                  <div className="text-center">
+                    <Video className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+                    <h3 className="text-xl font-bold mb-2">20 Video Modules</h3>
+                    <p className="text-muted-foreground mb-4">
+                      Available in both Tamil & English
+                    </p>
+                    <Link href={`/learn/${courseId}`}>
+                      <Button size="lg" data-testid="start-learning">
+                        Start Learning
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
 
             {/* Course Syllabus */}
             <Card className="my-8">

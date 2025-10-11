@@ -134,6 +134,48 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Module routes
+  app.get("/api/courses/:courseId/modules", async (req, res) => {
+    try {
+      const modules = await storage.getCourseModules(req.params.courseId);
+      res.json(modules);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch course modules" });
+    }
+  });
+
+  app.get("/api/modules/:moduleId", async (req, res) => {
+    try {
+      const module = await storage.getModule(req.params.moduleId);
+      if (!module) {
+        return res.status(404).json({ message: "Module not found" });
+      }
+      res.json(module);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch module" });
+    }
+  });
+
+  // Progress routes
+  app.post("/api/progress", async (req, res) => {
+    try {
+      const { userId, moduleId, completed } = req.body;
+      const progress = await storage.updateModuleProgress({ userId, moduleId, completed });
+      res.json(progress);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to update progress" });
+    }
+  });
+
+  app.get("/api/progress/:userId/:courseId", async (req, res) => {
+    try {
+      const progress = await storage.getUserModuleProgress(req.params.userId, req.params.courseId);
+      res.json(progress);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch progress" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

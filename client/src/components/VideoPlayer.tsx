@@ -1,88 +1,123 @@
-import { useState } from 'react';
-import { Play, Volume2 } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { ChevronLeft, ChevronRight, Languages } from 'lucide-react';
+import { motion } from 'framer-motion';
+import type { CourseModule } from '@shared/schema';
 
 interface VideoPlayerProps {
-  tamilVideoPath?: string;
-  englishVideoPath?: string;
-  courseName: string;
+  module: CourseModule;
+  onNext?: () => void;
+  onPrevious?: () => void;
+  hasNext: boolean;
+  hasPrevious: boolean;
+  onComplete?: () => void;
 }
 
-export default function VideoPlayer({ tamilVideoPath, englishVideoPath, courseName }: VideoPlayerProps) {
-  const [selectedLanguage, setSelectedLanguage] = useState<'tamil' | 'english'>('english');
-  const [isPlaying, setIsPlaying] = useState(false);
+export default function VideoPlayer({ 
+  module, 
+  onNext, 
+  onPrevious, 
+  hasNext, 
+  hasPrevious,
+  onComplete 
+}: VideoPlayerProps) {
+  const [language, setLanguage] = useState<'english' | 'tamil'>('english');
+  const videoRef = useRef<HTMLVideoElement>(null);
 
-  const currentVideoPath = selectedLanguage === 'tamil' ? tamilVideoPath : englishVideoPath;
+  const videoSrc = language === 'english' ? module.videoPathEnglish : module.videoPathTamil;
 
-  const handlePlay = () => {
-    setIsPlaying(true);
-    // In a real implementation, this would actually play the video
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.load();
+    }
+  }, [videoSrc]);
+
+  const handleContextMenu = (e: React.MouseEvent) => {
+    e.preventDefault();
+  };
+
+  const handleVideoEnd = () => {
+    if (onComplete) {
+      onComplete();
+    }
   };
 
   return (
-    <div className="bg-card rounded-lg shadow-md p-6" data-testid="video-player">
-      <h2 className="text-2xl font-bold mb-4">Course Preview</h2>
-      
-      <div className="bg-muted rounded-lg aspect-video flex items-center justify-center mb-4 relative overflow-hidden">
-        {!isPlaying ? (
-          <div className="text-center">
-            <Button 
-              onClick={handlePlay}
-              size="lg"
-              className="rounded-full w-16 h-16"
-              data-testid="play-button"
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      className="space-y-4"
+    >
+      <Card className="p-6">
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-2xl font-bold" data-testid="module-title">
+            {module.title}
+          </h2>
+          <div className="flex items-center gap-2">
+            <Languages className="w-5 h-5 text-muted-foreground" />
+            <Button
+              variant={language === 'english' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setLanguage('english')}
+              data-testid="button-english"
             >
-              <Play className="w-8 h-8 ml-1" />
+              English
             </Button>
-            <p className="text-muted-foreground mt-4">Preview Video Player</p>
-            <p className="text-sm text-muted-foreground mt-2">
-              Available in Tamil & English
-            </p>
+            <Button
+              variant={language === 'tamil' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setLanguage('tamil')}
+              data-testid="button-tamil"
+            >
+              Tamil
+            </Button>
           </div>
-        ) : (
-          <div className="w-full h-full bg-black flex items-center justify-center">
-            <div className="text-white text-center">
-              <Volume2 className="w-12 h-12 mx-auto mb-4" />
-              <p>Playing: {courseName}</p>
-              <p className="text-sm text-gray-300 mt-2">
-                Language: {selectedLanguage === 'tamil' ? 'Tamil' : 'English'}
-              </p>
-              <p className="text-xs text-gray-400 mt-2">
-                Video: {currentVideoPath || 'Not available'}
-              </p>
-            </div>
+        </div>
+
+        <div 
+          className="relative bg-black rounded-lg overflow-hidden aspect-video"
+          onContextMenu={handleContextMenu}
+        >
+          <video
+            ref={videoRef}
+            className="w-full h-full"
+            controls
+            controlsList="nodownload"
+            onEnded={handleVideoEnd}
+            data-testid="video-player"
+          >
+            <source src={videoSrc} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div className="mt-4 flex items-center justify-between">
+          <Button
+            variant="outline"
+            onClick={onPrevious}
+            disabled={!hasPrevious}
+            data-testid="button-previous"
+          >
+            <ChevronLeft className="w-4 h-4 mr-2" />
+            Previous Module
+          </Button>
+
+          <div className="text-sm text-muted-foreground">
+            Duration: {module.duration}
           </div>
-        )}
-      </div>
 
-      <div className="flex gap-3">
-        <Button
-          variant={selectedLanguage === 'tamil' ? 'default' : 'secondary'}
-          className="flex-1"
-          onClick={() => setSelectedLanguage('tamil')}
-          disabled={!tamilVideoPath}
-          data-testid="button-tamil"
-        >
-          <Play className="w-4 h-4 mr-2" />
-          Tamil
-        </Button>
-        <Button
-          variant={selectedLanguage === 'english' ? 'default' : 'secondary'}
-          className="flex-1"
-          onClick={() => setSelectedLanguage('english')}
-          disabled={!englishVideoPath}
-          data-testid="button-english"
-        >
-          <Play className="w-4 h-4 mr-2" />
-          English
-        </Button>
-      </div>
-
-      {!currentVideoPath && (
-        <p className="text-sm text-muted-foreground mt-2 text-center">
-          Video not available for selected language
-        </p>
-      )}
-    </div>
+          <Button
+            onClick={onNext}
+            disabled={!hasNext}
+            data-testid="button-next"
+          >
+            Next Module
+            <ChevronRight className="w-4 h-4 ml-2" />
+          </Button>
+        </div>
+      </Card>
+    </motion.div>
   );
 }

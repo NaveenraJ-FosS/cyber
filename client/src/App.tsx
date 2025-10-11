@@ -10,6 +10,7 @@ import SignupPage from "./pages/SignupPage";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import CourseDetailPage from "./pages/CourseDetailPage";
+import CourseLearningPage from "./pages/CourseLearningPage";
 import VirtualLabPage from "./pages/VirtualLabPage";
 import OfflineCoursesPage from "./pages/OfflineCoursesPage";
 import PricingPage from "./pages/PricingPage";
@@ -37,6 +38,13 @@ function Router() {
               <Header />
               <CourseDetailPage />
               <Footer />
+            </>
+          )}
+        </Route>
+        <Route path="/learn/:courseId">
+          {(params) => (
+            <>
+              <CourseLearningPage />
             </>
           )}
         </Route>

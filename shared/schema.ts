@@ -72,6 +72,34 @@ export const cartItems = pgTable("cart_items", {
   addedAt: timestamp("added_at").defaultNow(),
 });
 
+export const courseModules = pgTable("course_modules", {
+  id: varchar("id")
+    .primaryKey()
+    .default(sql`gen_random_uuid()`),
+  courseId: varchar("course_id")
+    .notNull()
+    .references(() => courses.id),
+  moduleNumber: integer("module_number").notNull(),
+  title: text("title").notNull(),
+  videoPathEnglish: text("video_path_english").notNull(),
+  videoPathTamil: text("video_path_tamil").notNull(),
+  duration: text("duration").notNull(),
+});
+
+export const moduleProgress = pgTable("module_progress", {
+  id: varchar("id")
+    .primaryKey()
+    .default(sql`gen_random_uuid()`),
+  userId: varchar("user_id")
+    .notNull()
+    .references(() => users.id),
+  moduleId: varchar("module_id")
+    .notNull()
+    .references(() => courseModules.id),
+  completed: boolean("completed").default(false),
+  lastWatchedAt: timestamp("last_watched_at").defaultNow(),
+});
+
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
   createdAt: true,
@@ -87,6 +115,15 @@ export const insertEnrollmentSchema = createInsertSchema(enrollments).omit({
 export const insertCartItemSchema = createInsertSchema(cartItems).omit({
   id: true,
   addedAt: true,
+});
+
+export const insertCourseModuleSchema = createInsertSchema(courseModules).omit({
+  id: true,
+});
+
+export const insertModuleProgressSchema = createInsertSchema(moduleProgress).omit({
+  id: true,
+  lastWatchedAt: true,
 });
 
 export const signupSchema = insertUserSchema
@@ -105,4 +142,6 @@ export type User = typeof users.$inferSelect;
 export type Course = typeof courses.$inferSelect;
 export type Enrollment = typeof enrollments.$inferSelect;
 export type CartItem = typeof cartItems.$inferSelect;
+export type CourseModule = typeof courseModules.$inferSelect;
+export type ModuleProgress = typeof moduleProgress.$inferSelect;
 export type SignupData = z.infer<typeof signupSchema>;
