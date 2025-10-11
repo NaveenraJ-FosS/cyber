@@ -85,13 +85,13 @@ export default function OfflineCoursesPage() {
         className="py-16 relative bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${virtualClassBg})` }}
       >
-        <div className="absolute inset-0 bg-white/85"></div>
+        <div className="absolute inset-0 bg-white/30"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <Laptop className="w-16 h-16 mx-auto mb-4 text-black" />
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-black" data-testid="hero-title">
+          <Laptop className="w-16 h-16 mx-auto mb-4 text-black drop-shadow-lg" />
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-black drop-shadow-lg" data-testid="hero-title">
             Upcoming Virtual Class Sessions
           </h1>
-          <p className="text-xl text-black max-w-3xl mx-auto" data-testid="hero-subtitle">
+          <p className="text-xl text-black max-w-3xl mx-auto drop-shadow-lg" data-testid="hero-subtitle">
             Join our expert-led online virtual classes
           </p>
         </div>
