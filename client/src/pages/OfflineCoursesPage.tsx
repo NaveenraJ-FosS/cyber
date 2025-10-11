@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { CheckCircle, Calendar, Laptop, X } from 'lucide-react';
+import { CheckCircle, Calendar, Laptop, X, Video } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import virtualClassBg from '@assets/f46c4f0c2842ed57ac3670e35faaa411_1760205241571.gif';
 
@@ -87,8 +87,8 @@ export default function OfflineCoursesPage() {
       >
         <div className="absolute inset-0 bg-white/30"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <Laptop className="w-16 h-16 mx-auto mb-4 text-black drop-shadow-lg" />
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-black drop-shadow-lg" data-testid="hero-title">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-black drop-shadow-lg flex items-center justify-center gap-4" data-testid="hero-title">
+            <Video className="w-12 h-12 text-black" />
             Upcoming Virtual Class Sessions
           </h1>
           <p className="text-xl text-black max-w-3xl mx-auto drop-shadow-lg" data-testid="hero-subtitle">
