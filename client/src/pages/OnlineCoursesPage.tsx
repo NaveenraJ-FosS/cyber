@@ -6,6 +6,7 @@ import CourseCard from '../components/CourseCard';
 import PaymentModal from '../components/PaymentModal';
 import type { Course } from '@shared/schema';
 import { ChevronLeft, ChevronRight, GraduationCap } from 'lucide-react';
+import onlineCourseBg from '@assets/4818c6a15be2ef46946bc4dc8b866c23_1760206677469.jpg';
 
 export default function OnlineCoursesPage() {
   const [selectedFilter, setSelectedFilter] = useState('all');
@@ -69,29 +70,29 @@ export default function OnlineCoursesPage() {
   return (
     <div>
       {/* Hero Section */}
-      <div className="relative gradient-hero text-primary-foreground py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div 
+        className="relative py-20 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${onlineCourseBg})` }}
+      >
+        <div className="absolute inset-0 bg-black/60"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center">
             <div className="flex justify-center mb-4">
-              <GraduationCap className="h-16 w-16" />
+              <GraduationCap className="h-16 w-16 text-white drop-shadow-lg" />
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4" data-testid="online-courses-title">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-white drop-shadow-lg" data-testid="online-courses-title">
               Online Courses
             </h1>
-            <p className="text-xl md:text-2xl text-primary-foreground/90 mb-8 max-w-3xl mx-auto" data-testid="online-courses-description">
+            <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto drop-shadow-lg" data-testid="online-courses-description">
               Learn at your own pace with our comprehensive online courses in IT, Cybersecurity, and Networking. Access 20+ video modules per course in Tamil and English.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Button className="bg-card text-primary hover:shadow-lg" data-testid="browse-all-courses-button">
+              <Button className="bg-primary text-primary-foreground hover:shadow-lg" data-testid="browse-all-courses-button">
                 Browse All Courses
               </Button>
             </div>
           </div>
         </div>
-        
-        {/* Decorative Elements */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-primary-foreground/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-primary-foreground/10 rounded-full translate-y-1/2 -translate-x-1/2"></div>
       </div>
 
       {/* Filter Bar */}
