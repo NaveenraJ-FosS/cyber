@@ -58,6 +58,16 @@ export default function OfflineCoursesPage() {
       course: 'Palo Alto Security Essentials',
       startDate: 'Nov 15, 2025',
     },
+    {
+      course: 'Fortigate Firewall Course',
+      subtitle: 'Learn advanced network security configuration and management using Fortigate firewalls.',
+      startDate: 'Nov 25, 2025',
+    },
+    {
+      course: 'Load Balancer (WAF) Course',
+      subtitle: 'Understand and implement Web Application Firewalls and load balancing techniques for secure network traffic management.',
+      startDate: 'Dec 5, 2025',
+    },
   ];
 
   const features = [
@@ -116,8 +126,13 @@ export default function OfflineCoursesPage() {
                   className="flex items-center justify-between p-4 border border-border rounded-lg hover:border-primary transition-colors"
                   data-testid={`class-${index}`}
                 >
-                  <div>
+                  <div className="flex-1 pr-4">
                     <h4 className="font-semibold text-lg">{item.course}</h4>
+                    {item.subtitle && (
+                      <p className="text-sm text-muted-foreground mt-2">
+                        {item.subtitle}
+                      </p>
+                    )}
                     <p className="text-sm text-muted-foreground mt-1">
                       Starts {item.startDate}
                     </p>
