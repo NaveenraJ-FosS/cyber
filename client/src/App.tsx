@@ -13,6 +13,7 @@ import CourseDetailPage from "./pages/CourseDetailPage";
 import CourseLearningPage from "./pages/CourseLearningPage";
 import VirtualLabPage from "./pages/VirtualLabPage";
 import OfflineCoursesPage from "./pages/OfflineCoursesPage";
+import OnlineCoursesPage from "./pages/OnlineCoursesPage";
 import PricingPage from "./pages/PricingPage";
 import ContactPage from "./pages/ContactPage";
 import FAQPage from "./pages/FAQPage";
@@ -29,6 +30,13 @@ function Router() {
           <>
             <Header />
             <HomePage />
+            <Footer />
+          </>
+        </Route>
+        <Route path="/online-courses">
+          <>
+            <Header />
+            <OnlineCoursesPage />
             <Footer />
           </>
         </Route>

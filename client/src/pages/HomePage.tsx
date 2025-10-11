@@ -16,7 +16,7 @@ export default function HomePage() {
   
   const coursesPerPage = 6;
 
-  const { data: courses = [], isLoading } = useQuery({
+  const { data: courses = [], isLoading } = useQuery<Course[]>({
     queryKey: ['/api/courses'],
   });
 

@@ -12,12 +12,11 @@ export default function Header() {
 
   const navigation = [
     { name: 'Home', href: '/home' },
-    { name: 'Online Courses', href: '/home' },
+    { name: 'Online Courses', href: '/online-courses' },
     { name: 'Offline Courses', href: '/offline-courses' },
     { name: 'Virtual Lab', href: '/virtual-lab' },
-    { name: 'Price/Plan', href: '/pricing' },
-    { name: 'Contact', href: '/contact' },
     { name: 'FAQ', href: '/faq' },
+    { name: 'Contact Us', href: '/contact' },
   ];
 
   return (
@@ -53,8 +52,8 @@ export default function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                className={`text-sm font-medium transition-colors hover:text-primary ${
-                  location === item.href ? 'text-primary' : 'text-foreground'
+                className={`text-sm font-medium transition-colors ${
+                  location === item.href ? 'text-blue-600' : 'text-blue-600 hover:text-yellow-500'
                 }`}
                 data-testid={`nav-${item.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
               >
@@ -118,7 +117,7 @@ export default function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="block text-foreground hover:text-primary transition-colors"
+                className="block text-blue-600 hover:text-yellow-500 transition-colors font-medium"
                 onClick={() => setMobileMenuOpen(false)}
                 data-testid={`mobile-nav-${item.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
               >
