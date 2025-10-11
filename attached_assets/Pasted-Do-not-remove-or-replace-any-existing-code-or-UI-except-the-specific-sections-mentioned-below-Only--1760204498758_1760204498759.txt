@@ -1,0 +1,77 @@
+Do not remove or replace any existing code or UI except the specific sections mentioned below.
+Only append the new features.
+
+🔹 1️⃣ Add Two New Upcoming Courses Under “Upcoming Classes”
+
+Below the existing course listings on /offline-courses, append two new course cards with the same layout, styling, and “Enroll Now” functionality as the existing ones:
+
+Fortigate Firewall Course
+
+Subtitle: Learn advanced network security configuration and management using Fortigate firewalls.
+
+Include an Enroll Now button (with the same popup behavior described below).
+
+Load Balancer (WAF) Course
+
+Subtitle: Understand and implement Web Application Firewalls and load balancing techniques for secure network traffic management.
+
+Include an Enroll Now button (with the same popup behavior described below).
+
+Keep design consistency with existing course cards (background, shadows, spacing, button styles, etc.).
+
+🔹 2️⃣ Add Enrollment Form Popup on “Enroll Now” Button
+
+When the user clicks the “Enroll Now” button (for any course on this page, including new ones):
+→ Display a popup (modal form) asking the following fields:
+
+Form Fields:
+
+Full Name (text input)
+
+Contact Number (number input)
+
+Email ID (email input)
+
+Status — Working Professional / Student (radio buttons or dropdown)
+
+Preferred Language — English / Tamil (radio buttons or dropdown)
+
+Submit Button at the end
+
+🔹 3️⃣ After Form Submission
+
+When the user clicks Submit, show a small success popup message:
+
+“Thank you for enrolling! Our team will contact you shortly.”
+
+The form should:
+
+Not reload the page
+
+Close automatically after showing the success message
+
+Temporarily store form data in React state (useState) or log it to the console (no backend needed)
+
+🔹 4️⃣ UI & Design Notes
+
+Use TailwindCSS for styling the form and popup.
+
+Popup must be centered and responsive for all screen sizes.
+
+Dim the background when the form appears.
+
+Include a close (×) button on the top-right corner of the modal.
+
+Match existing site colors and button design (blue theme).
+
+🔹 5️⃣ Do Not Modify Existing Content
+
+Do not remove or edit any existing sections, structure, or UI of /offline-courses.
+
+Keep all other text and components as they are.
+
+Only add:
+
+Two new courses under “Upcoming Classes.”
+
+The popup enrollment form feature connected to each “Enroll Now” button.
