@@ -13,10 +13,12 @@ import {
   Infinity, 
   Smartphone, 
   Award,
-  ArrowLeft 
+  ArrowLeft,
+  Lock 
 } from 'lucide-react';
 import PaymentModal from '../components/PaymentModal';
 import { useState } from 'react';
+import { useCart } from '../context/CartContext';
 import type { Course } from '@shared/schema';
 
 export default function CourseDetailPage() {
@@ -24,11 +26,19 @@ export default function CourseDetailPage() {
   const [, setLocation] = useLocation();
   const courseId = params.courseId as string;
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
+  const { currentUser } = useCart();
 
   const { data: course, isLoading } = useQuery<Course>({
     queryKey: ['/api/courses', courseId],
     enabled: !!courseId,
   });
+
+  const { data: enrollments = [] } = useQuery<any[]>({
+    queryKey: ['/api/enrollments', currentUser?.id],
+    enabled: !!currentUser?.id,
+  });
+
+  const isPurchased = enrollments.some((enrollment: any) => enrollment.courseId === courseId);
 
   if (isLoading) {
     return (
@@ -155,10 +165,6 @@ export default function CourseDetailPage() {
                   <CheckCircle className="w-4 h-4 text-green-600 mr-2" />
                   <span>Certificate of completion</span>
                 </div>
-                <div className="flex items-center">
-                  <CheckCircle className="w-4 h-4 text-green-600 mr-2" />
-                  <span>30-day money-back guarantee</span>
-                </div>
               </div>
             </div>
           </div>
@@ -195,11 +201,23 @@ export default function CourseDetailPage() {
                     <p className="text-muted-foreground mb-4">
                       Available in both Tamil & English
                     </p>
-                    <Link href={`/learn/${courseId}`}>
-                      <Button size="lg" data-testid="start-learning">
-                        Start Learning
-                      </Button>
-                    </Link>
+                    {isPurchased ? (
+                      <Link href={`/learn/${courseId}`}>
+                        <Button size="lg" data-testid="start-learning">
+                          Start Learning
+                        </Button>
+                      </Link>
+                    ) : (
+                      <>
+                        <Button size="lg" disabled data-testid="start-learning" className="mb-3">
+                          <Lock className="w-4 h-4 mr-2" />
+                          Start Learning
+                        </Button>
+                        <p className="text-sm text-muted-foreground">
+                          Please purchase this course to unlock all modules and videos.
+                        </p>
+                      </>
+                    )}
                   </div>
                 </div>
               </CardContent>

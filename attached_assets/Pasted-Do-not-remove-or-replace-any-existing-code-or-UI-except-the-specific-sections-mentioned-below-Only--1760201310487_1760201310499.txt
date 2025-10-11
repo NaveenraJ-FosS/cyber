@@ -1,0 +1,73 @@
+Do not remove or replace any existing code or UI except the specific sections mentioned below.
+Only append or modify where required.
+
+🔹 1️⃣ Course Access Lock (CCNP Page)
+
+In the /course/ccnp page:
+Add a lock restriction for the “Start Learning” button.
+
+The button should remain locked (disabled) until the user successfully buys the course.
+
+After payment confirmation, the “Start Learning” button should unlock.
+
+Add a small lock icon (🔒) beside the button when locked.
+
+Use a boolean state variable (e.g., isPurchased) to manage this.
+
+Show a short message:
+
+“Please purchase this course to unlock all modules and videos.”
+
+🔹 2️⃣ Remove “30-Day Money-Back Guarantee”
+
+Remove all “30-day money-back guarantee” text or sections from every course page on the site.
+
+Do not remove or affect any other course details, syllabus, or video content.
+
+🔹 3️⃣ Update “Offline Courses” Page
+
+Replace the current Offline Courses page content completely with a simpler version that only shows Upcoming Virtual Class Information.
+
+Remove all the following existing sections entirely:
+
+Classroom Training details
+
+Instructor info
+
+Physical lab details
+
+All city training center addresses (Chennai, Bangalore, Hyderabad)
+
+Phone numbers and location details
+
+Replace it with this new section:
+
+Upcoming Virtual Class Sessions
+--------------------------------
+Join our expert-led online virtual classes.
+
+✅ Live instructor-led sessions via Google Meet / Zoom  
+✅ Interactive Q&A and chat  
+✅ Access to class recordings after session  
+✅ Direct learning with networking professionals  
+
+📅 Upcoming Classes:
+- CCNA Weekend Batch — Starts Oct 20, 2025  
+- CCNP Advanced Networking — Starts Nov 1, 2025  
+- Palo Alto Security Essentials — Starts Nov 15, 2025  
+
+💻 Meeting Links:
+Join classes via secure online links (available after enrollment).
+
+
+Keep this layout neat and responsive using TailwindCSS.
+
+🔹 4️⃣ Implementation Notes
+
+Do not delete or rewrite any existing working components, pages, or UI.
+
+Append or update only the mentioned areas (CCNP lock, remove money-back guarantee text, update Offline Courses page).
+
+Keep all previous payment flow, routing, and other course pages working as-is.
+
+Maintain TailwindCSS styling consistency.
