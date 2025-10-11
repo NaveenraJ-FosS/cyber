@@ -47,13 +47,13 @@ export default function ContactPage() {
     {
       icon: Mail,
       title: 'Email',
-      content: 'support@cybernetworkgate.com',
+      content: 'cybernetworkgate@gmail.com',
       description: 'Send us an email anytime!',
     },
     {
       icon: Phone,
       title: 'Phone',
-      content: '+91 98765 43210',
+      content: '8297586033',
       description: 'Mon-Fri from 9am to 6pm IST',
     },
     {
