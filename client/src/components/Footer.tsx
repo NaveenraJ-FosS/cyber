@@ -76,11 +76,11 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               <li className="flex items-center text-background/70">
                 <Mail className="h-4 w-4 mr-2" />
-                support@cybernetworkgate.com
+                cybernetworkgate@gmail.com
               </li>
               <li className="flex items-center text-background/70">
                 <Phone className="h-4 w-4 mr-2" />
-                +91 98765 43210
+                8297586033
               </li>
             </ul>
           </div>
