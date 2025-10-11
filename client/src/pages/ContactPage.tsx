@@ -56,18 +56,6 @@ export default function ContactPage() {
       content: '8297586033',
       description: 'Mon-Fri from 9am to 6pm IST',
     },
-    {
-      icon: MapPin,
-      title: 'Office',
-      content: '123 IT Park, Anna Nagar\nChennai, Tamil Nadu - 600040',
-      description: 'Come say hello at our HQ',
-    },
-    {
-      icon: Clock,
-      title: 'Business Hours',
-      content: 'Monday - Friday\n9:00 AM - 6:00 PM IST',
-      description: 'We\'re here to help',
-    },
   ];
 
   const socialLinks = [
@@ -136,21 +124,6 @@ export default function ContactPage() {
                 })}
               </div>
             </div>
-
-            {/* Map Placeholder */}
-            <Card className="mt-8">
-              <CardContent className="p-0">
-                <div className="w-full h-64 bg-muted rounded-lg flex items-center justify-center">
-                  <div className="text-center">
-                    <MapPin className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-                    <p className="text-muted-foreground">Interactive Map</p>
-                    <p className="text-sm text-muted-foreground mt-2">
-                      Chennai, Tamil Nadu, India
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
           </div>
 
           {/* Contact Form */}
