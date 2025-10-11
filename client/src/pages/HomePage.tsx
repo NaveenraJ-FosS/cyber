@@ -6,6 +6,7 @@ import CourseCard from '../components/CourseCard';
 import PaymentModal from '../components/PaymentModal';
 import type { Course } from '@shared/schema';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import heroBg from '@assets/8208f7146f3a964cad48f148d6d985ff_1760206195587.jpg';
 
 export default function HomePage() {
   const [selectedFilter, setSelectedFilter] = useState('all');
@@ -69,29 +70,29 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero Section */}
-      <div className="relative gradient-hero text-primary-foreground py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div 
+        className="relative py-20 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${heroBg})` }}
+      >
+        <div className="absolute inset-0 bg-black/60"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4" data-testid="hero-title">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-white drop-shadow-lg" data-testid="hero-title">
               Active Courses
             </h1>
-            <p className="text-xl md:text-2xl text-primary-foreground/90 mb-8" data-testid="hero-subtitle">
+            <p className="text-xl md:text-2xl text-white/90 mb-8 drop-shadow-lg" data-testid="hero-subtitle">
               Master IT, Security & Cloud Technologies
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Button className="bg-card text-primary hover:shadow-lg" data-testid="browse-courses-button">
+              <Button className="bg-primary text-primary-foreground hover:shadow-lg" data-testid="browse-courses-button">
                 Browse Courses
               </Button>
-              <Button variant="outline" className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary" data-testid="watch-demo-button">
+              <Button variant="outline" className="border-white text-white hover:bg-white hover:text-black" data-testid="watch-demo-button">
                 Watch Demo
               </Button>
             </div>
           </div>
         </div>
-        
-        {/* Decorative Elements */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-primary-foreground/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-primary-foreground/10 rounded-full translate-y-1/2 -translate-x-1/2"></div>
       </div>
 
       {/* Filter Bar */}
