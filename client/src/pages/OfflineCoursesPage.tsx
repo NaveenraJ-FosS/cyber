@@ -5,9 +5,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Video, CheckCircle, Calendar, Laptop, X } from 'lucide-react';
+import { CheckCircle, Calendar, Laptop, X } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import virtualClassBg from '@assets/stock_images/man_teaching_virtual_871ef0b9.jpg';
+import virtualClassBg from '@assets/stock_images/laptop_notebook_pen__5ccdf941.jpg';
 
 export default function OfflineCoursesPage() {
   const [enrollModalOpen, setEnrollModalOpen] = useState(false);
@@ -82,16 +82,16 @@ export default function OfflineCoursesPage() {
     <div>
       {/* Hero Section */}
       <div 
-        className="gradient-hero text-primary-foreground py-16 relative bg-cover bg-center bg-no-repeat"
+        className="py-16 relative bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${virtualClassBg})` }}
       >
-        <div className="absolute inset-0 bg-primary/80"></div>
+        <div className="absolute inset-0 bg-white/85"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <Video className="w-16 h-16 mx-auto mb-4" />
-          <h1 className="text-4xl md:text-5xl font-bold mb-4" data-testid="hero-title">
+          <Laptop className="w-16 h-16 mx-auto mb-4 text-black" />
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-black" data-testid="hero-title">
             Upcoming Virtual Class Sessions
           </h1>
-          <p className="text-xl text-primary-foreground/90 max-w-3xl mx-auto" data-testid="hero-subtitle">
+          <p className="text-xl text-black max-w-3xl mx-auto" data-testid="hero-subtitle">
             Join our expert-led online virtual classes
           </p>
         </div>
