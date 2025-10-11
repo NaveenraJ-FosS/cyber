@@ -160,6 +160,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/progress", async (req, res) => {
     try {
       const { userId, moduleId, completed } = req.body;
+      
+      // Validate request body
+      if (!userId || !moduleId || typeof completed !== 'boolean') {
+        return res.status(400).json({ message: "Invalid request: userId, moduleId, and completed are required" });
+      }
+      
+      // Verify module exists
+      const module = await storage.getModule(moduleId);
+      if (!module) {
+        return res.status(404).json({ message: "Module not found" });
+      }
+      
+      // Verify user is enrolled in the course
+      const enrollments = await storage.getUserEnrollments(userId);
+      const isEnrolled = enrollments.some(e => e.courseId === module.courseId);
+      
+      if (!isEnrolled) {
+        return res.status(403).json({ message: "User not enrolled in this course" });
+      }
+      
       const progress = await storage.updateModuleProgress({ userId, moduleId, completed });
       res.json(progress);
     } catch (error) {

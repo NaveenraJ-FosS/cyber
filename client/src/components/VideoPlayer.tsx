@@ -25,6 +25,16 @@ export default function VideoPlayer({
   const [language, setLanguage] = useState<'english' | 'tamil'>('english');
   const videoRef = useRef<HTMLVideoElement>(null);
 
+  if (!module) {
+    return (
+      <Card className="p-6">
+        <div className="text-center text-muted-foreground">
+          Module not available
+        </div>
+      </Card>
+    );
+  }
+
   const videoSrc = language === 'english' ? module.videoPathEnglish : module.videoPathTamil;
 
   useEffect(() => {

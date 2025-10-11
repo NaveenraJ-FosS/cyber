@@ -1,4 +1,4 @@
-import { useParams, Link } from 'wouter';
+import { useParams, Link, useLocation } from 'wouter';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
@@ -9,15 +9,24 @@ import { ArrowLeft, CheckCircle, PlayCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import VideoPlayer from '../components/VideoPlayer';
 import { apiRequest, queryClient } from '@/lib/queryClient';
+import { useCart } from '@/context/CartContext';
 import type { Course, CourseModule, ModuleProgress } from '@shared/schema';
 
 export default function CourseLearningPage() {
   const params = useParams();
   const courseId = params.courseId as string;
   const [selectedModuleIndex, setSelectedModuleIndex] = useState(0);
+  const [, setLocation] = useLocation();
+  const { currentUser } = useCart();
   
-  // For demo, using a mock user ID. In production, get from auth context
-  const userId = 'demo-user';
+  // Redirect to login if not authenticated
+  useEffect(() => {
+    if (!currentUser) {
+      setLocation('/login');
+    }
+  }, [currentUser, setLocation]);
+  
+  const userId = currentUser?.id;
 
   const { data: course } = useQuery<Course>({
     queryKey: ['/api/courses', courseId],
@@ -35,10 +44,14 @@ export default function CourseLearningPage() {
   });
 
   const markCompleteMutation = useMutation({
-    mutationFn: (moduleId: string) => 
-      apiRequest(`/api/progress`, 'POST', { userId, moduleId, completed: true }),
+    mutationFn: (moduleId: string) => {
+      if (!userId) throw new Error('User not authenticated');
+      return apiRequest('/api/progress', 'POST', { userId, moduleId, completed: true });
+    },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/progress', userId, courseId] });
+      if (userId) {
+        queryClient.invalidateQueries({ queryKey: ['/api/progress', userId, courseId] });
+      }
     },
   });
 
@@ -81,7 +94,11 @@ export default function CourseLearningPage() {
     }
   };
 
-  if (!course || !selectedModule) {
+  if (!currentUser) {
+    return null; // Will redirect in useEffect
+  }
+
+  if (!course || modules.length === 0 || !selectedModule) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
