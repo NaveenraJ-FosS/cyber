@@ -7,7 +7,7 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { CheckCircle, Calendar, Laptop, X } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import virtualClassBg from '@assets/stock_images/laptop_notebook_pen__5ccdf941.jpg';
+import virtualClassBg from '@assets/f46c4f0c2842ed57ac3670e35faaa411_1760205241571.gif';
 
 export default function OfflineCoursesPage() {
   const [enrollModalOpen, setEnrollModalOpen] = useState(false);
