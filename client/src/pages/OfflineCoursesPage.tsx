@@ -1,8 +1,50 @@
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Video, CheckCircle, Calendar, Laptop } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Video, CheckCircle, Calendar, Laptop, X } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 export default function OfflineCoursesPage() {
+  const [enrollModalOpen, setEnrollModalOpen] = useState(false);
+  const [selectedCourse, setSelectedCourse] = useState('');
+  const [formData, setFormData] = useState({
+    fullName: '',
+    contactNumber: '',
+    email: '',
+    status: 'working-professional',
+    preferredLanguage: 'english',
+  });
+  const { toast } = useToast();
+
+  const handleEnrollClick = (courseName: string) => {
+    setSelectedCourse(courseName);
+    setEnrollModalOpen(true);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log('Enrollment Data:', { course: selectedCourse, ...formData });
+    
+    // Show success message
+    toast({
+      title: "Thank you for enrolling!",
+      description: "Our team will contact you shortly.",
+    });
+
+    // Reset form and close modal
+    setFormData({
+      fullName: '',
+      contactNumber: '',
+      email: '',
+      status: 'working-professional',
+      preferredLanguage: 'english',
+    });
+    setEnrollModalOpen(false);
+  };
   const upcomingClasses = [
     {
       course: 'CCNA Weekend Batch',
@@ -80,7 +122,11 @@ export default function OfflineCoursesPage() {
                       Starts {item.startDate}
                     </p>
                   </div>
-                  <Button variant="outline" data-testid={`enroll-${index}`}>
+                  <Button 
+                    variant="outline" 
+                    data-testid={`enroll-${index}`}
+                    onClick={() => handleEnrollClick(item.course)}
+                  >
                     Enroll Now
                   </Button>
                 </div>
@@ -109,6 +155,105 @@ export default function OfflineCoursesPage() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Enrollment Form Modal */}
+      <Dialog open={enrollModalOpen} onOpenChange={setEnrollModalOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center justify-between">
+              <span>Enroll in {selectedCourse}</span>
+            </DialogTitle>
+          </DialogHeader>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <Label htmlFor="fullName">Full Name</Label>
+              <Input
+                id="fullName"
+                type="text"
+                required
+                value={formData.fullName}
+                onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                placeholder="Enter your full name"
+                data-testid="input-fullname"
+              />
+            </div>
+
+            <div>
+              <Label htmlFor="contactNumber">Contact Number</Label>
+              <Input
+                id="contactNumber"
+                type="tel"
+                required
+                value={formData.contactNumber}
+                onChange={(e) => setFormData({ ...formData, contactNumber: e.target.value })}
+                placeholder="Enter your contact number"
+                data-testid="input-contact"
+              />
+            </div>
+
+            <div>
+              <Label htmlFor="email">Email ID</Label>
+              <Input
+                id="email"
+                type="email"
+                required
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                placeholder="Enter your email"
+                data-testid="input-email"
+              />
+            </div>
+
+            <div>
+              <Label>Status</Label>
+              <RadioGroup
+                value={formData.status}
+                onValueChange={(value) => setFormData({ ...formData, status: value })}
+                className="flex flex-col space-y-2 mt-2"
+              >
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="working-professional" id="working-professional" />
+                  <Label htmlFor="working-professional" className="font-normal cursor-pointer">
+                    Working Professional
+                  </Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="student" id="student" />
+                  <Label htmlFor="student" className="font-normal cursor-pointer">
+                    Student
+                  </Label>
+                </div>
+              </RadioGroup>
+            </div>
+
+            <div>
+              <Label>Preferred Language</Label>
+              <RadioGroup
+                value={formData.preferredLanguage}
+                onValueChange={(value) => setFormData({ ...formData, preferredLanguage: value })}
+                className="flex flex-col space-y-2 mt-2"
+              >
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="english" id="english" />
+                  <Label htmlFor="english" className="font-normal cursor-pointer">
+                    English
+                  </Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="tamil" id="tamil" />
+                  <Label htmlFor="tamil" className="font-normal cursor-pointer">
+                    Tamil
+                  </Label>
+                </div>
+              </RadioGroup>
+            </div>
+
+            <Button type="submit" className="w-full" data-testid="button-submit-enrollment">
+              Submit
+            </Button>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
