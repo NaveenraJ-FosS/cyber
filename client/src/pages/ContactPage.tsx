@@ -10,6 +10,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { z } from 'zod';
 import { useToast } from '@/hooks/use-toast';
+import contactHeroImage from '@assets/stock_images/professional_woman_w_fba3d20f.jpg';
 
 const contactSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -68,12 +69,16 @@ export default function ContactPage() {
   return (
     <div>
       {/* Hero Section */}
-      <div className="gradient-hero text-primary-foreground py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div 
+        className="relative text-white py-24 bg-cover bg-center"
+        style={{ backgroundImage: `url(${contactHeroImage})` }}
+      >
+        <div className="absolute inset-0 bg-black/50"></div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4" data-testid="hero-title">
             Contact Us
           </h1>
-          <p className="text-xl text-primary-foreground/90" data-testid="hero-subtitle">
+          <p className="text-xl text-white/90" data-testid="hero-subtitle">
             We'd love to hear from you
           </p>
         </div>
