@@ -1,0 +1,112 @@
+Do not remove or replace any existing code or UI except the specific sections mentioned below. Only append or modify where required.
+
+🔹 1️⃣ Add User Account Dropdown in Navbar
+
+In the top-right corner of the existing navigation bar, add a user icon (dropdown) similar to the reference image.
+
+When clicked, it should display a dropdown menu with these options:
+
+👤 Profile
+
+🔐 Change Password
+
+💳 Transaction
+
+🚪 Logout
+
+Each item links to a separate route:
+
+/profile
+/change-password
+/transaction
+/logout
+
+
+Use icons + text (Tailwind + Lucide React or Heroicons).
+Dropdown should appear on hover or click, styled with shadow, white background, and blue accents.
+
+🔹 2️⃣ Profile Page (/profile)
+
+Display user’s details:
+
+Full Name
+
+Email
+
+Contact Number
+
+Role (Student / Professional)
+
+Add an “Edit” button → enables inline editing (controlled inputs).
+
+Add a “Save Changes” button to update the data (stored in localStorage or MongoDB if backend connected).
+
+Use Tailwind cards and blue theme.
+
+🔹 3️⃣ Change Password Page (/change-password)
+
+Form with fields:
+
+Current Password
+
+New Password
+
+Confirm New Password
+
+Validation: passwords must match.
+
+Show success popup: “Password changed successfully!”
+
+Securely handle via state only (no backend yet).
+
+🔹 4️⃣ Transaction Page (/transaction)
+
+Display a list/table of courses purchased by the logged-in user.
+
+Columns:
+
+Course Name
+
+Purchase Date
+
+Payment Method (Razorpay, UPI, etc.)
+
+Amount (₹)
+
+Status (Success / Failed)
+
+Fetch data from localStorage or mock API for now.
+
+Use Tailwind table UI with hover effects.
+
+🔹 5️⃣ Logout Page (/logout)
+
+When user clicks Logout:
+
+Clear user data from localStorage or context.
+
+Redirect to /login.
+
+Show a toast: “Logged out successfully!”
+
+🔹 6️⃣ State Management
+
+Use React Context or Redux Toolkit to manage:
+
+User login state
+
+Purchased course data
+
+Profile details
+
+If the user is not logged in and tries to access /profile, /change-password, or /transaction, redirect them to /login.
+
+🔹 7️⃣ Design & UI Notes
+
+Match site theme (blue/white color palette).
+
+Use TailwindCSS cards, rounded corners, shadows.
+
+Dropdown and pages must be fully responsive.
+
+Do not modify any other existing navigation, payment, or course code.
