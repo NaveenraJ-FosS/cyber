@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'wouter';
 import { Search, ShoppingCart, User, Menu, X, Shield, UserCircle, Lock, CreditCard, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -11,16 +11,82 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useCart } from '../context/CartContext';
+import { useQuery } from '@tanstack/react-query';
+import type { Course } from '@shared/schema';
 
 export default function Header() {
   const [location, navigate] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [mobileSearchQuery, setMobileSearchQuery] = useState('');
+  const [showDropdown, setShowDropdown] = useState(false);
+  const [showMobileDropdown, setShowMobileDropdown] = useState(false);
   const { cartCount, currentUser, logout } = useCart();
+  const searchRef = useRef<HTMLDivElement>(null);
+  const mobileSearchRef = useRef<HTMLDivElement>(null);
+
+  // Fetch all courses for search
+  const { data: courses = [] } = useQuery<Course[]>({
+    queryKey: ['/api/courses'],
+  });
 
   const handleLogout = () => {
     logout();
     navigate('/login');
   };
+
+  // Filter courses based on search query
+  const filteredCourses = courses.filter(course =>
+    course.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    course.provider.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const filteredMobileCourses = courses.filter(course =>
+    course.title.toLowerCase().includes(mobileSearchQuery.toLowerCase()) ||
+    course.provider.toLowerCase().includes(mobileSearchQuery.toLowerCase())
+  );
+
+  // Handle search input change
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setSearchQuery(value);
+    setShowDropdown(value.length > 0);
+  };
+
+  const handleMobileSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setMobileSearchQuery(value);
+    setShowMobileDropdown(value.length > 0);
+  };
+
+  // Handle course selection
+  const handleCourseSelect = (courseId: string) => {
+    navigate(`/course/${courseId}`);
+    setSearchQuery('');
+    setShowDropdown(false);
+  };
+
+  const handleMobileCourseSelect = (courseId: string) => {
+    navigate(`/course/${courseId}`);
+    setMobileSearchQuery('');
+    setShowMobileDropdown(false);
+    setMobileMenuOpen(false);
+  };
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
+        setShowDropdown(false);
+      }
+      if (mobileSearchRef.current && !mobileSearchRef.current.contains(event.target as Node)) {
+        setShowMobileDropdown(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const navigation = [
     { name: 'Home', href: '/home' },
@@ -47,14 +113,49 @@ export default function Header() {
 
           {/* Search Bar (Desktop) */}
           <div className="hidden md:flex flex-1 max-w-lg mx-8">
-            <div className="relative w-full">
+            <div className="relative w-full" ref={searchRef}>
               <Input
                 type="text"
                 placeholder="What do you want to learn?"
                 className="w-full pl-10"
+                value={searchQuery}
+                onChange={handleSearchChange}
                 data-testid="search-input"
               />
               <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+              
+              {/* Search Dropdown */}
+              {showDropdown && (
+                <div className="absolute top-full left-0 right-0 mt-2 bg-card border border-border rounded-lg shadow-lg max-h-96 overflow-y-auto z-50" data-testid="search-dropdown">
+                  {filteredCourses.length > 0 ? (
+                    <div className="py-2">
+                      {filteredCourses.map((course) => (
+                        <div
+                          key={course.id}
+                          onClick={() => handleCourseSelect(course.id)}
+                          className="px-4 py-3 hover:bg-accent cursor-pointer transition-colors flex items-center gap-3 border-b border-border last:border-b-0"
+                          data-testid={`search-result-${course.id}`}
+                        >
+                          <img
+                            src={course.thumbnail}
+                            alt={course.title}
+                            className="w-16 h-12 object-cover rounded"
+                          />
+                          <div className="flex-1">
+                            <h4 className="font-semibold text-sm text-foreground">{course.title}</h4>
+                            <p className="text-xs text-muted-foreground">{course.provider}</p>
+                          </div>
+                          <div className="text-sm font-bold text-primary">₹{course.price}</div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="px-4 py-8 text-center text-muted-foreground" data-testid="no-results">
+                      No courses found
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
 
@@ -151,13 +252,48 @@ export default function Header() {
       {mobileMenuOpen && (
         <div className="lg:hidden border-t border-border" data-testid="mobile-menu">
           <div className="px-4 py-4 space-y-3">
-            <div className="mb-4">
+            <div className="mb-4 relative" ref={mobileSearchRef}>
               <Input
                 type="text"
                 placeholder="What do you want to learn?"
                 className="w-full"
+                value={mobileSearchQuery}
+                onChange={handleMobileSearchChange}
                 data-testid="mobile-search-input"
               />
+              
+              {/* Mobile Search Dropdown */}
+              {showMobileDropdown && (
+                <div className="absolute top-full left-0 right-0 mt-2 bg-card border border-border rounded-lg shadow-lg max-h-96 overflow-y-auto z-50" data-testid="mobile-search-dropdown">
+                  {filteredMobileCourses.length > 0 ? (
+                    <div className="py-2">
+                      {filteredMobileCourses.map((course) => (
+                        <div
+                          key={course.id}
+                          onClick={() => handleMobileCourseSelect(course.id)}
+                          className="px-4 py-3 hover:bg-accent cursor-pointer transition-colors flex items-center gap-3 border-b border-border last:border-b-0"
+                          data-testid={`mobile-search-result-${course.id}`}
+                        >
+                          <img
+                            src={course.thumbnail}
+                            alt={course.title}
+                            className="w-16 h-12 object-cover rounded"
+                          />
+                          <div className="flex-1">
+                            <h4 className="font-semibold text-sm text-foreground">{course.title}</h4>
+                            <p className="text-xs text-muted-foreground">{course.provider}</p>
+                          </div>
+                          <div className="text-sm font-bold text-primary">₹{course.price}</div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="px-4 py-8 text-center text-muted-foreground" data-testid="mobile-no-results">
+                      No courses found
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
             {navigation.map((item) => (
               <Link

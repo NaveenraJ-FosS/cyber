@@ -1,0 +1,45 @@
+Do not remove or replace any existing code or UI except the specific sections mentioned below. 
+Only append or modify where required.
+
+Goal:
+Make the search bar in the `/home` page navbar fully functional while keeping the default placeholder 
+text "What do you want to learn?" so that when a user types a course name, matching courses appear in a dropdown. 
+When the user clicks a course from the dropdown, they are redirected to the corresponding course detail page.
+
+Requirements:
+
+1. Search Functionality:
+   - Placeholder text in the search input must remain: "What do you want to learn?".
+   - User types in the search bar (e.g., "CCNA").
+   - Filter the courses dynamically from a predefined courses list (e.g., CCNA, CCNP, Cisco Security, Palo Alto, Check Point, Fortinet, FortiGate).
+   - Matching courses appear in a dropdown below the search bar.
+
+2. Dropdown Behavior:
+   - Show only courses that match the user’s typed input.
+   - If no matches, optionally show "No courses found."
+   - Dropdown should be scrollable if there are many results.
+   - Clicking on a course in the dropdown redirects the user to that course’s page (e.g., `/course/ccna`).
+
+3. UI & Styling:
+   - Keep existing navbar design intact.
+   - Use TailwindCSS to style the dropdown (matching the site’s theme: blue accent, modern, responsive).
+   - Highlight hovered dropdown item.
+
+4. State Management:
+   - Use React `useState` and `useEffect`.
+   - If courses data is stored globally or fetched from a file, use the same source.
+
+5. Responsiveness:
+   - Dropdown works on mobile and desktop.
+   - Ensure it doesn’t break existing layout.
+
+6. Optional Enhancement:
+   - Clear dropdown when the search input is cleared or the user clicks outside the input.
+
+Deliverable:
+- Update the search bar component to include:
+  - Dynamic filtering
+  - Dropdown UI
+  - Redirect to the course page on click
+- **Do not remove or replace the placeholder text** ("What do you want to learn?").
+- Do not remove or replace any existing content or styles in the navbar or home page.
