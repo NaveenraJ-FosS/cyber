@@ -10,6 +10,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { z } from 'zod';
 import { useToast } from '@/hooks/use-toast';
+import { useMutation } from '@tanstack/react-query';
+import { apiRequest } from '@/lib/queryClient';
 import contactHeroImage from '@assets/stock_images/professional_woman_w_fba3d20f.jpg';
 
 const contactSchema = z.object({
@@ -34,14 +36,29 @@ export default function ContactPage() {
     }
   });
 
+  const contactMutation = useMutation({
+    mutationFn: async (data: ContactFormData) => {
+      const response = await apiRequest('POST', '/api/contact', data);
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Message Sent!",
+        description: "We'll get back to you within 24 hours.",
+      });
+      form.reset();
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to send message. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const onSubmit = (data: ContactFormData) => {
-    // In a real implementation, this would send the message to the backend
-    console.log('Contact form submitted:', data);
-    toast({
-      title: "Message Sent!",
-      description: "We'll get back to you within 24 hours.",
-    });
-    form.reset();
+    contactMutation.mutate(data);
   };
 
   const contactInfo = [
@@ -216,9 +233,10 @@ export default function ContactPage() {
                   <Button 
                     type="submit" 
                     className="w-full" 
+                    disabled={contactMutation.isPending}
                     data-testid="button-send-message"
                   >
-                    Send Message
+                    {contactMutation.isPending ? 'Sending...' : 'Send Message'}
                   </Button>
                 </form>
               </Form>

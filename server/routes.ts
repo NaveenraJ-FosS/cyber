@@ -36,7 +36,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(401).json({ message: "Invalid credentials" });
       }
       
-      res.json({ user: { id: user.id, name: user.name, email: user.email } });
+      // Track login activity
+      await storage.createUserLogin({
+        userId: user.id,
+        ipAddress: req.ip || req.socket.remoteAddress || 'unknown',
+        userAgent: req.headers['user-agent'] || 'unknown'
+      });
+      
+      res.json({ user: { id: user.id, name: user.name, email: user.email, contactNumber: user.contactNumber, countryCode: user.countryCode } });
     } catch (error) {
       res.status(500).json({ message: "Internal server error" });
     }
@@ -193,6 +200,52 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(progress);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch progress" });
+    }
+  });
+
+  // Contact form submission
+  app.post("/api/contact", async (req, res) => {
+    try {
+      const { name, email, subject, message } = req.body;
+      
+      if (!name || !email || !subject || !message) {
+        return res.status(400).json({ message: "All fields are required" });
+      }
+      
+      const contactMessage = await storage.createContactMessage({
+        name,
+        email,
+        subject,
+        message
+      });
+      
+      res.json({ message: "Contact form submitted successfully", data: contactMessage });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to submit contact form" });
+    }
+  });
+
+  // Offline enrollment submission
+  app.post("/api/offline-enrollments", async (req, res) => {
+    try {
+      const { fullName, contactNumber, email, status, preferredLanguage, course } = req.body;
+      
+      if (!fullName || !contactNumber || !email || !status || !preferredLanguage || !course) {
+        return res.status(400).json({ message: "All fields are required" });
+      }
+      
+      const enrollment = await storage.createOfflineEnrollment({
+        fullName,
+        contactNumber,
+        email,
+        status,
+        preferredLanguage,
+        course
+      });
+      
+      res.json({ message: "Enrollment submitted successfully", data: enrollment });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to submit enrollment" });
     }
   });
 

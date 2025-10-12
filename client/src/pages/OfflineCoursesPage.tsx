@@ -7,6 +7,8 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { CheckCircle, Calendar, Laptop, X, Video } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useMutation } from '@tanstack/react-query';
+import { apiRequest } from '@/lib/queryClient';
 import virtualClassBg from '@assets/f46c4f0c2842ed57ac3670e35faaa411_1760205241571.gif';
 
 export default function OfflineCoursesPage() {
@@ -21,6 +23,36 @@ export default function OfflineCoursesPage() {
   });
   const { toast } = useToast();
 
+  const enrollmentMutation = useMutation({
+    mutationFn: async (enrollmentData: typeof formData & { course: string }) => {
+      const response = await apiRequest('POST', '/api/offline-enrollments', enrollmentData);
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Thank you for enrolling!",
+        description: "Our team will contact you shortly.",
+      });
+      
+      // Reset form and close modal
+      setFormData({
+        fullName: '',
+        contactNumber: '',
+        email: '',
+        status: 'working-professional',
+        preferredLanguage: 'english',
+      });
+      setEnrollModalOpen(false);
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Enrollment Failed",
+        description: error.message || "Failed to submit enrollment. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleEnrollClick = (courseName: string) => {
     setSelectedCourse(courseName);
     setEnrollModalOpen(true);
@@ -28,23 +60,7 @@ export default function OfflineCoursesPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Enrollment Data:', { course: selectedCourse, ...formData });
-    
-    // Show success message
-    toast({
-      title: "Thank you for enrolling!",
-      description: "Our team will contact you shortly.",
-    });
-
-    // Reset form and close modal
-    setFormData({
-      fullName: '',
-      contactNumber: '',
-      email: '',
-      status: 'working-professional',
-      preferredLanguage: 'english',
-    });
-    setEnrollModalOpen(false);
+    enrollmentMutation.mutate({ course: selectedCourse, ...formData });
   };
   const upcomingClasses = [
     {
@@ -268,8 +284,13 @@ export default function OfflineCoursesPage() {
               </RadioGroup>
             </div>
 
-            <Button type="submit" className="w-full" data-testid="button-submit-enrollment">
-              Submit
+            <Button 
+              type="submit" 
+              className="w-full" 
+              disabled={enrollmentMutation.isPending}
+              data-testid="button-submit-enrollment"
+            >
+              {enrollmentMutation.isPending ? 'Submitting...' : 'Submit'}
             </Button>
           </form>
         </DialogContent>
