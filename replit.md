@@ -36,10 +36,13 @@ Preferred communication style: Simple, everyday language.
 - CourseDetailPage: Detailed course information with enrollment capability
 - MyCoursesPage: User's cart and enrolled courses management
 - VirtualLabPage: Virtual networking lab environment
-- OfflineCoursesPage: In-person training information
+- OfflineCoursesPage: Virtual class enrollment with form modal
 - PricingPage: Subscription plans
 - ContactPage: Contact form and information
 - FAQPage: Frequently asked questions
+- ProfilePage: User profile management with edit functionality
+- ChangePasswordPage: Secure password change with validation
+- TransactionPage: Purchase history and transaction details
 
 ### Backend Architecture
 
@@ -118,17 +121,36 @@ Preferred communication style: Simple, everyday language.
 ### Authentication and Authorization
 
 **Current Implementation**:
-- Basic email/password authentication without encryption
-- Session management through CartContext
-- User data stored in component state (not persisted)
+- Basic email/password authentication
+- Session management through CartContext with localStorage persistence
+- User data persisted across page refreshes
 - Login redirects to course listing page
 - Signup redirects to course listing page
+- Protected route component for authenticated pages
+
+**User Account Management**:
+- User dropdown menu in navbar with Profile, Change Password, Transaction, and Logout options
+- Profile page with editable user information (name, email, contact, role)
+- Change password functionality with validation (minimum 6 characters, password match)
+- Transaction history page showing purchased courses
+- Logout functionality clears user session and redirects to login
+
+**User Context Features**:
+- Extended User interface includes: id, name, email, contactNumber, role, countryCode
+- updateUserProfile function for profile updates
+- logout function for session cleanup
+- localStorage integration for session persistence
+
+**Route Protection**:
+- ProtectedRoute component wraps authenticated pages
+- Automatic redirect to /login for unauthenticated users
+- Protected routes: /profile, /change-password, /transaction
 
 **Security Considerations**:
 - Plain-text password storage (intended for development/demo)
-- No session persistence across page refreshes
-- Client-side user state management
+- Client-side user state management with localStorage
 - No JWT or session tokens implemented
+- Password validation on change password form
 
 **Design for Enhancement**:
 - Storage interface ready for proper session management
