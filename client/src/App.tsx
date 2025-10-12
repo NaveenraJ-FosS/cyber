@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { CartProvider } from "./context/CartContext";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import ProtectedRoute from "./components/ProtectedRoute";
 import SignupPage from "./pages/SignupPage";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
@@ -18,6 +19,9 @@ import PricingPage from "./pages/PricingPage";
 import ContactPage from "./pages/ContactPage";
 import FAQPage from "./pages/FAQPage";
 import MyCoursesPage from "./pages/MyCoursesPage";
+import ProfilePage from "./pages/ProfilePage";
+import ChangePasswordPage from "./pages/ChangePasswordPage";
+import TransactionPage from "./pages/TransactionPage";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -97,6 +101,27 @@ function Router() {
             <MyCoursesPage />
             <Footer />
           </>
+        </Route>
+        <Route path="/profile">
+          <ProtectedRoute>
+            <Header />
+            <ProfilePage />
+            <Footer />
+          </ProtectedRoute>
+        </Route>
+        <Route path="/change-password">
+          <ProtectedRoute>
+            <Header />
+            <ChangePasswordPage />
+            <Footer />
+          </ProtectedRoute>
+        </Route>
+        <Route path="/transaction">
+          <ProtectedRoute>
+            <Header />
+            <TransactionPage />
+            <Footer />
+          </ProtectedRoute>
         </Route>
         <Route component={NotFound} />
       </Switch>
