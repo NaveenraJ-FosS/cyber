@@ -145,3 +145,59 @@ export type CartItem = typeof cartItems.$inferSelect;
 export type CourseModule = typeof courseModules.$inferSelect;
 export type ModuleProgress = typeof moduleProgress.$inferSelect;
 export type SignupData = z.infer<typeof signupSchema>;
+
+// MongoDB-specific schemas for new collections
+export interface ContactMessage {
+  _id?: string;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  submittedAt: Date;
+}
+
+export interface OfflineEnrollment {
+  _id?: string;
+  fullName: string;
+  contactNumber: string;
+  email: string;
+  status: 'working-professional' | 'student';
+  preferredLanguage: 'english' | 'tamil';
+  course: string;
+  enrolledAt: Date;
+}
+
+export interface UserLogin {
+  _id?: string;
+  userId: string;
+  loginAt: Date;
+  ipAddress?: string;
+  userAgent?: string;
+}
+
+// Insert schemas for validation
+export const insertContactMessageSchema = z.object({
+  name: z.string().min(1, "Name is required"),
+  email: z.string().email("Invalid email address"),
+  subject: z.string().min(1, "Subject is required"),
+  message: z.string().min(10, "Message must be at least 10 characters"),
+});
+
+export const insertOfflineEnrollmentSchema = z.object({
+  fullName: z.string().min(1, "Full name is required"),
+  contactNumber: z.string().min(10, "Valid contact number is required"),
+  email: z.string().email("Invalid email address"),
+  status: z.enum(['working-professional', 'student']),
+  preferredLanguage: z.enum(['english', 'tamil']),
+  course: z.string().min(1, "Course is required"),
+});
+
+export const insertUserLoginSchema = z.object({
+  userId: z.string().min(1, "User ID is required"),
+  ipAddress: z.string().optional(),
+  userAgent: z.string().optional(),
+});
+
+export type InsertContactMessage = z.infer<typeof insertContactMessageSchema>;
+export type InsertOfflineEnrollment = z.infer<typeof insertOfflineEnrollmentSchema>;
+export type InsertUserLogin = z.infer<typeof insertUserLoginSchema>;
