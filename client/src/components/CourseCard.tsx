@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Star, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -5,8 +6,6 @@ import { Link } from 'wouter';
 import type { Course } from '@shared/schema';
 import { SiCisco } from 'react-icons/si';
 import { useCart } from '../context/CartContext';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { apiRequest } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
 
 interface CourseCardProps {
@@ -37,41 +36,41 @@ const getBadgeVariant = (badge: string | null) => {
 };
 
 export default function CourseCard({ course, onPayment }: CourseCardProps) {
-  const { currentUser, cartCount, setCartCount } = useCart();
+  const { addToCart, isInCart, currentUser } = useCart();
   const { toast } = useToast();
-  const queryClient = useQueryClient();
-
-  const addToCartMutation = useMutation({
-    mutationFn: async () => {
-      if (!currentUser) {
-        throw new Error('Please login to add courses to cart');
-      }
-      return apiRequest('POST', '/api/cart', {
-        userId: currentUser.id,
-        courseId: course.id
-      });
-    },
-    onSuccess: () => {
-      setCartCount(cartCount + 1);
-      toast({
-        title: "Added to Cart",
-        description: `${course.title} has been added to your cart.`,
-      });
-      queryClient.invalidateQueries({ queryKey: ['/api/cart', currentUser?.id] });
-    },
-    onError: (error) => {
-      toast({
-        title: "Error",
-        description: error.message,
-        variant: "destructive",
-      });
-    }
-  });
+  const [isAdding, setIsAdding] = useState(false);
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    addToCartMutation.mutate();
+    
+    if (!currentUser) {
+      toast({
+        title: "Login Required",
+        description: "Please login to add courses to your cart.",
+        variant: "destructive",
+      });
+      window.location.href = '/login';
+      return;
+    }
+    
+    setIsAdding(true);
+    const success = addToCart(course);
+    
+    if (success) {
+      toast({
+        title: "Added to Cart",
+        description: `${course.title} has been added to your cart.`,
+      });
+    } else {
+      toast({
+        title: "Already in Cart",
+        description: `${course.title} is already in your cart.`,
+        variant: "destructive",
+      });
+    }
+    
+    setTimeout(() => setIsAdding(false), 500);
   };
 
   const handleBuyNow = (e: React.MouseEvent) => {
@@ -166,11 +165,11 @@ export default function CourseCard({ course, onPayment }: CourseCardProps) {
           <Button 
             variant="outline" 
             onClick={handleAddToCart}
-            disabled={addToCartMutation.isPending}
+            disabled={isAdding || isInCart(course.id)}
             className="w-full" 
             data-testid={`add-cart-${course.id}`}
           >
-            {addToCartMutation.isPending ? 'Adding...' : 'Add to Cart'}
+            {isInCart(course.id) ? 'Already in Cart' : isAdding ? 'Adding...' : 'Add to Cart'}
           </Button>
         </div>
       </div>

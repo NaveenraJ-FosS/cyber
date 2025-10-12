@@ -21,50 +21,27 @@ interface CartItemWithCourse {
 }
 
 export default function MyCoursesPage() {
-  const { currentUser, cartCount, setCartCount } = useCart();
+  const { currentUser, cartItems: contextCartItems, cartCount, removeFromCart } = useCart();
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
 
-  const { data: cartItems = [], isLoading: cartLoading } = useQuery({
-    queryKey: ['/api/cart', currentUser?.id],
-    enabled: !!currentUser,
-  });
-
-  const { data: enrollments = [], isLoading: enrollmentsLoading } = useQuery({
+  const { data: enrollments = [], isLoading: enrollmentsLoading } = useQuery<any[]>({
     queryKey: ['/api/enrollments', currentUser?.id],
     enabled: !!currentUser,
   });
 
-  const removeFromCartMutation = useMutation({
-    mutationFn: async (courseId: string) => {
-      if (!currentUser) throw new Error('Please login first');
-      return apiRequest('DELETE', `/api/cart/${currentUser.id}/${courseId}`);
-    },
-    onSuccess: () => {
-      setCartCount(Math.max(0, cartCount - 1));
-      toast({
-        title: "Removed from Cart",
-        description: "Course has been removed from your cart.",
-      });
-      queryClient.invalidateQueries({ queryKey: ['/api/cart', currentUser?.id] });
-    },
-    onError: (error) => {
-      toast({
-        title: "Error",
-        description: error.message,
-        variant: "destructive",
-      });
-    }
-  });
-
   const handleRemoveFromCart = (courseId: string) => {
-    removeFromCartMutation.mutate(courseId);
+    removeFromCart(courseId);
+    toast({
+      title: "Removed from Cart",
+      description: "Course has been removed from your cart.",
+    });
   };
 
   const handleCheckout = () => {
-    if (cartItems.length === 0) {
+    if (contextCartItems.length === 0) {
       toast({
         title: "Cart is Empty",
         description: "Add some courses to your cart first.",
@@ -75,18 +52,18 @@ export default function MyCoursesPage() {
     
     // For multiple items, we'll use the first course for the payment modal
     // In a real implementation, this would handle multiple course purchases
-    setSelectedCourse(cartItems[0]?.course);
+    setSelectedCourse(contextCartItems[0]?.course);
     setPaymentModalOpen(true);
   };
 
   const calculateTotal = () => {
-    return cartItems.reduce((total: number, item: CartItemWithCourse) => {
+    return contextCartItems.reduce((total: number, item: any) => {
       return total + parseFloat(item.course?.price || '0');
     }, 0);
   };
 
   const calculateDiscount = () => {
-    return cartItems.reduce((discount: number, item: CartItemWithCourse) => {
+    return contextCartItems.reduce((discount: number, item: any) => {
       if (item.course?.originalPrice) {
         const original = parseFloat(item.course.originalPrice);
         const current = parseFloat(item.course.price);
@@ -149,7 +126,7 @@ export default function MyCoursesPage() {
               <div className="lg:col-span-2">
                 <h2 className="text-2xl font-bold mb-6">Shopping Cart</h2>
                 
-                {cartLoading ? (
+                {false ? (
                   <div className="space-y-4">
                     {[...Array(3)].map((_, i) => (
                       <Card key={i} className="animate-pulse">
@@ -166,7 +143,7 @@ export default function MyCoursesPage() {
                       </Card>
                     ))}
                   </div>
-                ) : cartItems.length === 0 ? (
+                ) : contextCartItems.length === 0 ? (
                   <Card className="text-center py-12" data-testid="empty-cart">
                     <CardContent>
                       <ShoppingCart className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
@@ -181,7 +158,7 @@ export default function MyCoursesPage() {
                   </Card>
                 ) : (
                   <div className="space-y-4">
-                    {cartItems.map((item: CartItemWithCourse, index: number) => (
+                    {contextCartItems.map((item: any, index: number) => (
                       <Card key={item.id} data-testid={`cart-item-${index}`}>
                         <CardContent className="p-4">
                           <div className="flex items-center justify-between">
@@ -227,8 +204,7 @@ export default function MyCoursesPage() {
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                onClick={() => handleRemoveFromCart(item.courseId)}
-                                disabled={removeFromCartMutation.isPending}
+                                onClick={() => handleRemoveFromCart(item.course.id)}
                                 data-testid={`remove-${index}`}
                               >
                                 <Trash2 className="w-4 h-4 text-destructive" />
@@ -249,7 +225,7 @@ export default function MyCoursesPage() {
                     <CardTitle>Order Summary</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    {cartItems.length > 0 ? (
+                    {contextCartItems.length > 0 ? (
                       <>
                         <div className="space-y-3 mb-6">
                           <div className="flex justify-between">

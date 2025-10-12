@@ -77,6 +77,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [cartItems, currentUser]);
 
   const addToCart = (course: Course): boolean => {
+    if (!currentUser) {
+      return false;
+    }
+    
     const alreadyInCart = cartItems.some(item => item.course.id === course.id);
     if (alreadyInCart) {
       return false;
@@ -92,10 +96,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   };
 
   const removeFromCart = (courseId: string) => {
+    if (!currentUser) {
+      return;
+    }
     setCartItems(prev => prev.filter(item => item.course.id !== courseId));
   };
 
   const isInCart = (courseId: string): boolean => {
+    if (!currentUser) {
+      return false;
+    }
     return cartItems.some(item => item.course.id === courseId);
   };
 

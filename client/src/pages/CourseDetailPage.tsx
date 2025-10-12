@@ -47,6 +47,16 @@ export default function CourseDetailPage() {
   const handleAddToCart = () => {
     if (!course) return;
     
+    if (!currentUser) {
+      toast({
+        title: "Login Required",
+        description: "Please login to add courses to your cart.",
+        variant: "destructive",
+      });
+      setLocation('/login');
+      return;
+    }
+    
     setIsAddingToCart(true);
     
     const success = addToCart(course);

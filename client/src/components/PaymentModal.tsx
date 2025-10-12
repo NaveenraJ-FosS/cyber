@@ -35,7 +35,7 @@ interface PaymentModalProps {
 
 export default function PaymentModal({ isOpen, onClose, course }: PaymentModalProps) {
   const [, setLocation] = useLocation();
-  const { currentUser, cartCount, setCartCount } = useCart();
+  const { currentUser } = useCart();
   const { toast } = useToast();
 
   const form = useForm<PaymentFormData>({
