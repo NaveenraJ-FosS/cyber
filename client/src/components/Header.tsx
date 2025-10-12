@@ -1,14 +1,26 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Search, ShoppingCart, User, Menu, X, Shield } from 'lucide-react';
+import { Search, ShoppingCart, User, Menu, X, Shield, UserCircle, Lock, CreditCard, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { useCart } from '../context/CartContext';
 
 export default function Header() {
-  const [location] = useLocation();
+  const [location, navigate] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { cartCount, currentUser } = useCart();
+  const { cartCount, currentUser, logout } = useCart();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
 
   const navigation = [
     { name: 'Home', href: '/home' },
@@ -65,9 +77,43 @@ export default function Header() {
           {/* Right Actions */}
           <div className="flex items-center space-x-4">
             {currentUser ? (
-              <span className="hidden sm:inline-flex text-sm text-muted-foreground">
-                Welcome, {currentUser.name}
-              </span>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="flex items-center space-x-2" data-testid="user-menu-button">
+                    <User className="h-4 w-4" />
+                    <span className="hidden sm:inline">{currentUser.name}</span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-48">
+                  <Link href="/profile">
+                    <DropdownMenuItem className="cursor-pointer" data-testid="menu-profile">
+                      <UserCircle className="h-4 w-4 mr-2" />
+                      Profile
+                    </DropdownMenuItem>
+                  </Link>
+                  <Link href="/change-password">
+                    <DropdownMenuItem className="cursor-pointer" data-testid="menu-change-password">
+                      <Lock className="h-4 w-4 mr-2" />
+                      Change Password
+                    </DropdownMenuItem>
+                  </Link>
+                  <Link href="/transaction">
+                    <DropdownMenuItem className="cursor-pointer" data-testid="menu-transaction">
+                      <CreditCard className="h-4 w-4 mr-2" />
+                      Transaction
+                    </DropdownMenuItem>
+                  </Link>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem 
+                    className="cursor-pointer text-red-600" 
+                    onClick={handleLogout}
+                    data-testid="menu-logout"
+                  >
+                    <LogOut className="h-4 w-4 mr-2" />
+                    Logout
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             ) : (
               <Link href="/login" className="hidden sm:inline-flex" data-testid="login-button">
                 <Button variant="ghost" className="flex items-center space-x-2">
