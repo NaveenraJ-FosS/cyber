@@ -19,6 +19,7 @@ import {
 import PaymentModal from '../components/PaymentModal';
 import { useState } from 'react';
 import { useCart } from '../context/CartContext';
+import { useToast } from '@/hooks/use-toast';
 import type { Course } from '@shared/schema';
 
 export default function CourseDetailPage() {
@@ -26,7 +27,9 @@ export default function CourseDetailPage() {
   const [, setLocation] = useLocation();
   const courseId = params.courseId as string;
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
-  const { currentUser } = useCart();
+  const { currentUser, addToCart, isInCart } = useCart();
+  const { toast } = useToast();
+  const [isAddingToCart, setIsAddingToCart] = useState(false);
 
   const { data: course, isLoading } = useQuery<Course>({
     queryKey: ['/api/courses', courseId],
@@ -39,6 +42,30 @@ export default function CourseDetailPage() {
   });
 
   const isPurchased = enrollments.some((enrollment: any) => enrollment.courseId === courseId);
+  const inCart = course ? isInCart(course.id) : false;
+
+  const handleAddToCart = () => {
+    if (!course) return;
+    
+    setIsAddingToCart(true);
+    
+    const success = addToCart(course);
+    
+    if (success) {
+      toast({
+        title: "Added to Cart",
+        description: `${course.title} has been added to your cart.`,
+      });
+    } else {
+      toast({
+        title: "Already in Cart",
+        description: `${course.title} is already in your cart.`,
+        variant: "destructive",
+      });
+    }
+    
+    setTimeout(() => setIsAddingToCart(false), 500);
+  };
 
   if (isLoading) {
     return (
@@ -152,8 +179,14 @@ export default function CourseDetailPage() {
               >
                 Buy Now
               </Button>
-              <Button variant="outline" className="w-full" data-testid="add-cart-button">
-                Add to Cart
+              <Button 
+                variant="outline" 
+                className="w-full" 
+                onClick={handleAddToCart}
+                disabled={isAddingToCart || inCart}
+                data-testid="add-cart-button"
+              >
+                {inCart ? 'Already in Cart' : isAddingToCart ? 'Adding...' : 'Add to Cart'}
               </Button>
               
               <div className="mt-6 space-y-3 text-sm">

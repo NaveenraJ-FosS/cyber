@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import type { Course } from '@shared/schema';
 
 export interface User {
   id: string;
@@ -9,23 +10,56 @@ export interface User {
   countryCode?: string;
 }
 
+export interface CartItem {
+  course: Course;
+  addedAt: string;
+}
+
 interface CartContextType {
   cartCount: number;
-  setCartCount: (count: number) => void;
+  cartItems: CartItem[];
   currentUser: User | null;
   setCurrentUser: (user: User | null) => void;
   logout: () => void;
   updateUserProfile: (updates: Partial<User>) => void;
+  addToCart: (course: Course) => boolean;
+  removeFromCart: (courseId: string) => void;
+  isInCart: (courseId: string) => boolean;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [cartCount, setCartCount] = useState(0);
-  const [currentUser, setCurrentUser] = useState<User | null>(() => {
+  const [currentUser, setCurrentUserInternal] = useState<User | null>(() => {
     const stored = localStorage.getItem('currentUser');
     return stored ? JSON.parse(stored) : null;
   });
+
+  const [cartItems, setCartItems] = useState<CartItem[]>(() => {
+    const stored = localStorage.getItem('currentUser');
+    if (stored) {
+      const user = JSON.parse(stored);
+      const userCartKey = `cartItems:${user.id}`;
+      const cartStored = localStorage.getItem(userCartKey);
+      return cartStored ? JSON.parse(cartStored) : [];
+    }
+    return [];
+  });
+
+  const cartCount = cartItems.length;
+
+  const setCurrentUser = (user: User | null) => {
+    if (user) {
+      localStorage.setItem('currentUser', JSON.stringify(user));
+      const userCartKey = `cartItems:${user.id}`;
+      const stored = localStorage.getItem(userCartKey);
+      setCartItems(stored ? JSON.parse(stored) : []);
+    } else {
+      localStorage.removeItem('currentUser');
+      setCartItems([]);
+    }
+    setCurrentUserInternal(user);
+  };
 
   useEffect(() => {
     if (currentUser) {
@@ -35,21 +69,66 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [currentUser]);
 
+  useEffect(() => {
+    if (currentUser) {
+      const userCartKey = `cartItems:${currentUser.id}`;
+      localStorage.setItem(userCartKey, JSON.stringify(cartItems));
+    }
+  }, [cartItems, currentUser]);
+
+  const addToCart = (course: Course): boolean => {
+    const alreadyInCart = cartItems.some(item => item.course.id === course.id);
+    if (alreadyInCart) {
+      return false;
+    }
+    
+    const newItem: CartItem = {
+      course,
+      addedAt: new Date().toISOString(),
+    };
+    
+    setCartItems(prev => [...prev, newItem]);
+    return true;
+  };
+
+  const removeFromCart = (courseId: string) => {
+    setCartItems(prev => prev.filter(item => item.course.id !== courseId));
+  };
+
+  const isInCart = (courseId: string): boolean => {
+    return cartItems.some(item => item.course.id === courseId);
+  };
+
   const logout = () => {
+    if (currentUser) {
+      const userCartKey = `cartItems:${currentUser.id}`;
+      localStorage.removeItem(userCartKey);
+    }
     setCurrentUser(null);
-    setCartCount(0);
+    setCartItems([]);
     localStorage.removeItem('currentUser');
-    localStorage.removeItem('cartItems');
   };
 
   const updateUserProfile = (updates: Partial<User>) => {
     if (currentUser) {
-      setCurrentUser({ ...currentUser, ...updates });
+      const updatedUser = { ...currentUser, ...updates };
+      localStorage.setItem('currentUser', JSON.stringify(updatedUser));
+      setCurrentUserInternal(updatedUser);
     }
   };
 
   return (
-    <CartContext.Provider value={{ cartCount, setCartCount, currentUser, setCurrentUser, logout, updateUserProfile }}>
+    <CartContext.Provider value={{ 
+      cartCount, 
+      cartItems,
+      currentUser, 
+      setCurrentUser, 
+      logout, 
+      updateUserProfile,
+      addToCart,
+      removeFromCart,
+      isInCart 
+    }}>
       {children}
     </CartContext.Provider>
   );
