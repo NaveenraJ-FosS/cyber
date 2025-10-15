@@ -11,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 interface CourseCardProps {
   course: Course;
   onPayment: (course: Course) => void;
+  showEnrollButton?: boolean;
 }
 
 const getProviderIcon = (provider: string, iconName: string) => {
@@ -35,7 +36,7 @@ const getBadgeVariant = (badge: string | null) => {
   }
 };
 
-export default function CourseCard({ course, onPayment }: CourseCardProps) {
+export default function CourseCard({ course, onPayment, showEnrollButton = false }: CourseCardProps) {
   const { addToCart, isInCart, currentUser } = useCart();
   const { toast } = useToast();
   const [isAdding, setIsAdding] = useState(false);
@@ -76,7 +77,15 @@ export default function CourseCard({ course, onPayment }: CourseCardProps) {
   const handleBuyNow = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    onPayment(course);
+    
+    if (showEnrollButton && !currentUser) {
+      // Save course ID for after signup
+      localStorage.setItem('pendingCourseId', course.id);
+      // Redirect to signup
+      window.location.href = '/';
+    } else {
+      onPayment(course);
+    }
   };
 
   const discount = course.originalPrice 
@@ -122,18 +131,14 @@ export default function CourseCard({ course, onPayment }: CourseCardProps) {
             {[...Array(5)].map((_, i) => (
               <Star 
                 key={i} 
-                className="w-4 h-4"
+                className="w-4 h-4 fill-yellow-500 font-bold"
+                fill="currentColor"
               />
             ))}
           </div>
-          <span className="ml-2 text-sm text-muted-foreground" data-testid={`rating-${course.id}`}>
-            {course.rating} ({course.reviewCount.toLocaleString()} reviews)
+          <span className="ml-2 text-sm text-muted-foreground font-bold" data-testid={`rating-${course.id}`}>
+            5.0 ({course.reviewCount.toLocaleString()} reviews)
           </span>
-        </div>
-
-        <div className="flex items-center mb-3 text-sm text-muted-foreground">
-          <Users className="w-4 h-4 mr-1" />
-          <span data-testid={`students-${course.id}`}>{course.studentCount.toLocaleString()} students</span>
         </div>
 
         <div className="flex items-center justify-between mb-4">
@@ -160,7 +165,7 @@ export default function CourseCard({ course, onPayment }: CourseCardProps) {
             className="w-full" 
             data-testid={`buy-now-${course.id}`}
           >
-            Buy Now
+            {showEnrollButton && !currentUser ? 'Enroll Now' : 'Buy Now'}
           </Button>
           <Button 
             variant="outline" 

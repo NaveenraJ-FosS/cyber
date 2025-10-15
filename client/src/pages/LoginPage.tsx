@@ -45,11 +45,24 @@ export default function LoginPage() {
     },
     onSuccess: (data) => {
       setCurrentUser(data.user);
-      toast({
-        title: "Login Successful!",
-        description: `Welcome back, ${data.user.name}`,
-      });
-      setLocation('/home');
+      
+      // Check for pending course enrollment
+      const pendingCourseId = localStorage.getItem('pendingCourseId');
+      
+      if (pendingCourseId) {
+        toast({
+          title: "Login Successful!",
+          description: `Welcome back, ${data.user.name}. Redirecting to your selected course...`,
+        });
+        localStorage.removeItem('pendingCourseId');
+        setLocation(`/course/${pendingCourseId}`);
+      } else {
+        toast({
+          title: "Login Successful!",
+          description: `Welcome back, ${data.user.name}`,
+        });
+        setLocation('/home');
+      }
     },
     onError: (error) => {
       toast({
@@ -134,9 +147,9 @@ export default function LoginPage() {
                       </FormItem>
                     )}
                   />
-                  <a href="#" className="text-sm text-primary hover:underline" data-testid="link-forgot-password">
+                  <Link href="/forgot-password" className="text-sm text-primary hover:underline" data-testid="link-forgot-password">
                     Forgot password?
-                  </a>
+                  </Link>
                 </div>
 
                 <Button 

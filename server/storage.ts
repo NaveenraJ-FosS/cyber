@@ -67,7 +67,7 @@ export class MemStorage implements IStorage {
       {
         id: "ccna",
         title: "Cisco CCNA: Complete Networking Fundamentals",
-        instructor: "Dr. Sarah Johnson",
+        instructor: "Thanga Murugan",
         description: "Master networking essentials and become a certified Cisco professional",
         price: "1599.00",
         originalPrice: "299.00",
@@ -107,7 +107,7 @@ export class MemStorage implements IStorage {
       {
         id: "ccnp",
         title: "Cisco CCNP: Advanced Routing & Switching",
-        instructor: "Michael Chen",
+        instructor: "Thanga Murugan",
         description: "Take your networking skills to the professional level",
         price: "1599.00",
         originalPrice: "499.00",
@@ -145,7 +145,7 @@ export class MemStorage implements IStorage {
       {
         id: "cisco-security",
         title: "Cisco Security Essentials: Complete Guide",
-        instructor: "Jennifer Martinez",
+        instructor: "Thanga Murugan",
         description: "Master network security fundamentals",
         price: "1599.00",
         originalPrice: null,
@@ -183,7 +183,7 @@ export class MemStorage implements IStorage {
       {
         id: "palo-alto",
         title: "Palo Alto Networks: Firewall & Security",
-        instructor: "Robert Williams",
+        instructor: "Thanga Murugan",
         description: "Next-generation firewall expertise",
         price: "1599.00",
         originalPrice: "599.00",
@@ -221,7 +221,7 @@ export class MemStorage implements IStorage {
       {
         id: "checkpoint",
         title: "Check Point: Security Administration",
-        instructor: "Emily Davis",
+        instructor: "Thanga Murugan",
         description: "Enterprise security management",
         price: "1599.00",
         originalPrice: null,
@@ -259,7 +259,7 @@ export class MemStorage implements IStorage {
       {
         id: "fortinet-nse",
         title: "Fortinet NSE: Network Security Expert",
-        instructor: "David Thompson",
+        instructor: "Thanga Murugan",
         description: "Become a Fortinet certified professional",
         price: "1599.00",
         originalPrice: "499.00",
@@ -297,7 +297,7 @@ export class MemStorage implements IStorage {
       {
         id: "fortigate",
         title: "FortiGate Firewall: Advanced Configuration",
-        instructor: "Lisa Anderson",
+        instructor: "Thanga Murugan",
         description: "FortiGate firewall mastery",
         price: "1599.00",
         originalPrice: null,
@@ -330,6 +330,60 @@ export class MemStorage implements IStorage {
           "VPN setup and management",
           "Advanced security features",
           "Performance optimization"
+        ])
+      },
+      {
+        id: "power-bi",
+        title: "Power BI Professional Training",
+        instructor: "Thanga Murugan",
+        description: "Master Business Intelligence with Power BI - From basics to advanced analytics and PL-300 certification",
+        price: "1599.00",
+        originalPrice: null,
+        rating: "5.0",
+        reviewCount: 2450,
+        studentCount: 15000,
+        duration: "60 hours",
+        thumbnail: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=400&fit=crop",
+        provider: "Microsoft",
+        providerIcon: "chart-bar",
+        badge: "New",
+        videoPathTamil: "/assets/videos/powerbi_tamil.mp4",
+        videoPathEnglish: "/assets/videos/powerbi_english.mp4",
+        syllabus: JSON.stringify([
+          { title: "Introduction to Power BI", lectures: 6, duration: "2 hrs" },
+          { title: "Data Extraction & Transformation", lectures: 10, duration: "3.5 hrs" },
+          { title: "Data Modeling", lectures: 8, duration: "3 hrs" },
+          { title: "DAX (Data Analysis Expressions)", lectures: 12, duration: "4.5 hrs" },
+          { title: "Data Visualization", lectures: 10, duration: "3.5 hrs" },
+          { title: "Power BI Service (Cloud)", lectures: 8, duration: "2.8 hrs" },
+          { title: "Advanced Topics", lectures: 9, duration: "3.2 hrs" },
+          { title: "Real-Time & Advanced Scenarios", lectures: 6, duration: "2 hrs" },
+          { title: "Administration & Governance", lectures: 7, duration: "2.5 hrs" },
+          { title: "Hands-on Projects", lectures: 12, duration: "5 hrs" },
+          { title: "PL-300 Certification Prep", lectures: 10, duration: "3.5 hrs" }
+        ]),
+        features: JSON.stringify([
+          "60 hours comprehensive training",
+          "Power BI Desktop, Service & Mobile",
+          "Hands-on industry projects",
+          "PL-300 certification preparation",
+          "Real-world dashboards (Retail, Finance, Inventory)",
+          "Downloadable course materials and brochure",
+          "Full lifetime access",
+          "Certificate of completion"
+        ]),
+        whatYoullLearn: JSON.stringify([
+          "Master Power BI ecosystem (Desktop, Service, Mobile)",
+          "Data extraction, transformation with Power Query",
+          "Advanced data modeling with Star & Snowflake schemas",
+          "DAX formulas and time intelligence functions",
+          "Create stunning interactive visualizations",
+          "Publish and share reports in Power BI Service",
+          "Implement Row-Level Security (RLS)",
+          "Build real-world BI dashboards (Retail, Finance, Operations)",
+          "AI visuals and advanced analytics",
+          "Microsoft Fabric integration",
+          "Prepare for PL-300 certification exam"
         ])
       }
     ];
@@ -623,7 +677,7 @@ export class MongoDBStorage implements IStorage {
       {
         id: "ccna",
         title: "Cisco CCNA: Complete Networking Fundamentals",
-        instructor: "Dr. Sarah Johnson",
+        instructor: "Thanga Murugan",
         description: "Master networking essentials and become a certified Cisco professional",
         price: "1599.00",
         originalPrice: "299.00",
@@ -663,7 +717,7 @@ export class MongoDBStorage implements IStorage {
       {
         id: "ccnp",
         title: "Cisco CCNP: Advanced Routing & Switching",
-        instructor: "Michael Chen",
+        instructor: "Thanga Murugan",
         description: "Take your networking skills to the professional level",
         price: "1599.00",
         originalPrice: "499.00",
@@ -701,7 +755,7 @@ export class MongoDBStorage implements IStorage {
       {
         id: "cisco-security",
         title: "Cisco Security Essentials: Complete Guide",
-        instructor: "Jennifer Martinez",
+        instructor: "Thanga Murugan",
         description: "Master network security fundamentals",
         price: "1599.00",
         originalPrice: null,
@@ -739,7 +793,7 @@ export class MongoDBStorage implements IStorage {
       {
         id: "palo-alto",
         title: "Palo Alto Networks: Firewall & Security",
-        instructor: "Robert Williams",
+        instructor: "Thanga Murugan",
         description: "Next-generation firewall expertise",
         price: "1599.00",
         originalPrice: "599.00",
@@ -777,7 +831,7 @@ export class MongoDBStorage implements IStorage {
       {
         id: "checkpoint",
         title: "Check Point: Security Administration",
-        instructor: "Emily Davis",
+        instructor: "Thanga Murugan",
         description: "Enterprise security management",
         price: "1599.00",
         originalPrice: null,
@@ -815,7 +869,7 @@ export class MongoDBStorage implements IStorage {
       {
         id: "fortinet-nse",
         title: "Fortinet NSE: Network Security Expert",
-        instructor: "David Thompson",
+        instructor: "Thanga Murugan",
         description: "Become a Fortinet certified professional",
         price: "1599.00",
         originalPrice: "499.00",
@@ -853,7 +907,7 @@ export class MongoDBStorage implements IStorage {
       {
         id: "fortigate",
         title: "FortiGate Firewall: Advanced Configuration",
-        instructor: "Lisa Anderson",
+        instructor: "Thanga Murugan",
         description: "FortiGate firewall mastery",
         price: "1599.00",
         originalPrice: null,

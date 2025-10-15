@@ -47,11 +47,24 @@ export default function SignupPage() {
     },
     onSuccess: (data) => {
       setCurrentUser(data.user);
-      toast({
-        title: "Account Created Successfully!",
-        description: "Welcome to CyberNetworking. Redirecting to courses...",
-      });
-      setLocation('/home');
+      
+      // Check for pending course enrollment
+      const pendingCourseId = localStorage.getItem('pendingCourseId');
+      
+      if (pendingCourseId) {
+        toast({
+          title: "Account Created Successfully!",
+          description: "Welcome to CyberNetworking. Redirecting to your selected course...",
+        });
+        localStorage.removeItem('pendingCourseId');
+        setLocation(`/course/${pendingCourseId}`);
+      } else {
+        toast({
+          title: "Account Created Successfully!",
+          description: "Welcome to CyberNetworking. Redirecting to courses...",
+        });
+        setLocation('/home');
+      }
     },
     onError: (error) => {
       toast({
@@ -172,6 +185,7 @@ export default function SignupPage() {
                           type="password" 
                           placeholder="••••••••" 
                           {...field}
+                          value={field.value ?? ''}
                           data-testid="input-password"
                         />
                       </FormControl>
@@ -191,6 +205,7 @@ export default function SignupPage() {
                           type="password" 
                           placeholder="••••••••" 
                           {...field}
+                          value={field.value ?? ''}
                           data-testid="input-confirm-password"
                         />
                       </FormControl>

@@ -1,0 +1,129 @@
+Do not remove or replace any existing code or UI except the specific sections mentioned below. Only append or modify where required.
+
+🔧 Tasks to Implement
+
+1, Remove Student Count
+
+Remove or hide the “Student Count” text/element in all course cards across the website (online and offline courses).
+
+2,Review Stars Update
+
+Make all review stars bold and fully filled (5-star rating) by default in all courses.
+
+Ensure consistent yellow/golden color for filled stars. 
+
+3,Fix “Forgot Password” Feature
+
+When the user clicks “Forgot Password”, redirect to a new page:
+
+Show input: “Enter your registered Email ID”
+
+Add Submit button.
+
+On submit → simulate sending a password reset link to the entered email.
+
+Redirect to a Reset Password Page containing:
+
+“New Password” field
+
+“Confirm Password” field
+
+Submit button → updates password (mock or real backend if connected).
+
+Show success message: “Password updated successfully. Please login again.”
+
+Do not reload or break existing login system; just fix and extend it.
+
+4,Add New Course: Power BI
+
+Add a new course card titled “Power BI Professional Training” with:
+
+Power BI logo (small circular thumbnail)
+
+“Instructor: Thanga Murugan”
+
+Course brochure link (PDF or placeholder)
+
+Price in ₹ (no discount)
+
+“Buy Now” button with Razorpay integration (same as existing)
+
+All features, style, and layout same as existing courses.
+
+5, Watch Demo Button Update
+
+On homepage “Watch Demo” button:
+
+Change button color to red on hover only.
+
+Add same hover animation as “Add to Cart”.
+
+Keep text and size same.
+
+6,Instructor Name Change
+
+In all courses, replace instructor name with:
+“by Thanga Murugan "
+
+7,Feature Update – Home Page Course Buttons
+
+* Button Label & Behavior Change
+
+In the Home Page, for all courses, change the button text from “Buy Now” → “Enroll Now”.
+
+Temporarily unlink or disable payment integration for these buttons.
+
+Behavior:
+
+When the user clicks “Enroll Now”, redirect them to the Signup page.
+
+Once the user successfully completes signup:
+
+Automatically redirect them to the specific course page they were trying to enroll in.
+
+Example Flow:
+➡ User clicks “Enroll Now” on Cisco CCNA → goes to Signup Page → after signup → redirected to Cisco CCNA course page.
+
+ * After Signup Completion
+
+Once signup is done, update the button on the Home Page (and course grid) dynamically to show “Buy Now” instead of “Enroll Now”.
+
+The “Buy Now” button should then be linked to the existing payment modal or Razorpay integration for that specific course.
+
+ * UI/UX Consistency
+
+Keep the existing styling, hover effects, animations, and layout intact.
+
+The “Enroll Now” button should have the same visual design as the old “Buy Now” button.
+
+Ensure the redirect and button swap logic works smoothly without page reloads or UI breaking.
+
+ * Technical Notes
+
+Use useState or localStorage (if no backend) to remember user login/signup state.
+
+Redirect logic should dynamically detect which course the user clicked before signup.
+
+Do not modify or remove other components, pages, or payment features outside this scope.
+
+✅ Summary
+
+“Buy Now” → temporarily becomes “Enroll Now”.
+
+Click “Enroll Now” → redirects to Signup page.
+
+After signup → redirects to selected course.
+
+Once logged in → show “Buy Now” again, linked to payment modal.
+
+No existing UI or layout should be altered except for this behavior change.
+
+Only append or modify these features;
+Do NOT remove or replace any existing code, layout, or styling beyond what’s specified.
+UI/UX Notes
+
+Keep TailwindCSS consistency — use existing blue accent colors and font.
+
+Maintain responsive design for all changes.
+
+Do not break pagination, modals, or navigation.

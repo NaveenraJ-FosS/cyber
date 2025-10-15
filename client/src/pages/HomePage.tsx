@@ -87,7 +87,7 @@ export default function HomePage() {
               <Button className="bg-primary text-primary-foreground hover:shadow-lg" data-testid="browse-courses-button">
                 Browse Courses
               </Button>
-              <Button variant="outline" className="border-white text-white hover:bg-white hover:text-black" data-testid="watch-demo-button">
+              <Button variant="outline" className="border-white text-white hover:bg-red-600 hover:text-white hover:border-red-600 transition-all duration-300 hover:shadow-lg transform hover:scale-105" data-testid="watch-demo-button">
                 Watch Demo
               </Button>
             </div>
@@ -137,6 +137,7 @@ export default function HomePage() {
               key={course.id} 
               course={course} 
               onPayment={handlePayment}
+              showEnrollButton={true}
             />
           ))}
         </div>
