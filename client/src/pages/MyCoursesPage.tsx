@@ -195,11 +195,6 @@ export default function MyCoursesPage() {
                                 <p className="font-bold text-lg" data-testid={`cart-price-${index}`}>
                                   ₹{item.course?.price}
                                 </p>
-                                {item.course?.originalPrice && (
-                                  <p className="text-sm text-muted-foreground line-through">
-                                    ₹{item.course.originalPrice}
-                                  </p>
-                                )}
                               </div>
                               <Button
                                 variant="ghost"
@@ -229,20 +224,6 @@ export default function MyCoursesPage() {
                       <>
                         <div className="space-y-3 mb-6">
                           <div className="flex justify-between">
-                            <span className="text-muted-foreground">Subtotal</span>
-                            <span className="font-semibold" data-testid="subtotal">
-                              ₹{(calculateTotal() + calculateDiscount()).toFixed(2)}
-                            </span>
-                          </div>
-                          {calculateDiscount() > 0 && (
-                            <div className="flex justify-between">
-                              <span className="text-muted-foreground">Discount</span>
-                              <span className="font-semibold text-green-600" data-testid="discount">
-                                -₹{calculateDiscount().toFixed(2)}
-                              </span>
-                            </div>
-                          )}
-                          <div className="border-t border-border pt-3 flex justify-between">
                             <span className="font-bold">Total</span>
                             <span className="font-bold text-2xl" data-testid="total">
                               ₹{calculateTotal().toFixed(2)}

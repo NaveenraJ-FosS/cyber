@@ -170,16 +170,6 @@ export default function CourseDetailPage() {
                 <div className="text-3xl font-bold mb-2" data-testid="course-price">
                   ₹{course.price}
                 </div>
-                {course.originalPrice && (
-                  <>
-                    <div className="text-muted-foreground line-through" data-testid="course-original-price">
-                      ₹{course.originalPrice}
-                    </div>
-                    <Badge variant="secondary" className="mt-2">
-                      {Math.round((1 - parseFloat(course.price) / parseFloat(course.originalPrice)) * 100)}% OFF - Limited Time
-                    </Badge>
-                  </>
-                )}
               </div>
               
               <Button 

@@ -100,10 +100,6 @@ export default function CourseCard({ course, onPayment, showEnrollButton = false
     }
   };
 
-  const discount = course.originalPrice 
-    ? Math.round((1 - parseFloat(course.price) / parseFloat(course.originalPrice)) * 100)
-    : 0;
-
   return (
     <div className="bg-card rounded-lg shadow-md overflow-hidden hover:shadow-xl hover:scale-[1.02] transition-all duration-300 group" data-testid={`course-card-${course.id}`}>
       <Link href={`/course/${course.id}`}>
