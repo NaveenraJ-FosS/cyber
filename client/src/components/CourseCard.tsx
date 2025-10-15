@@ -9,6 +9,8 @@ import { useCart } from '../context/CartContext';
 import { useToast } from '@/hooks/use-toast';
 import paloAltoLogo from '@assets/images_1760539567591.png';
 import fortinetLogo from '@assets/Webo.Fortinet-696x703_1760539577236.png';
+import checkPointLogo from '@assets/download_1760539961976.jpeg';
+import powerBiLogo from '@assets/images_1760539968083.jpeg';
 
 interface CourseCardProps {
   course: Course;
@@ -25,13 +27,9 @@ const getProviderIcon = (provider: string, iconName: string) => {
     case 'fortinet':
       return <img src={fortinetLogo} alt="Fortinet" className="w-8 h-8 object-contain" />;
     case 'check point':
-      return <div className="w-8 h-8 bg-primary rounded flex items-center justify-center text-white text-sm font-bold">
-        CP
-      </div>;
+      return <img src={checkPointLogo} alt="Check Point" className="w-8 h-8 object-contain" />;
     case 'microsoft':
-      return <div className="w-8 h-8 bg-primary rounded flex items-center justify-center text-white text-sm font-bold">
-        M
-      </div>;
+      return <img src={powerBiLogo} alt="Power BI" className="w-8 h-8 object-contain" />;
     default:
       return <div className="w-8 h-8 bg-primary rounded flex items-center justify-center text-white text-sm font-bold">
         {provider.charAt(0)}
