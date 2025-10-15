@@ -1,0 +1,73 @@
+Do not remove or replace any existing code or UI except the specific sections mentioned below. Only append or modify where required.
+
+🪄 Feature Update – Home Page Course Buttons
+1️⃣ Button Label & Behavior Change
+
+On the Home Page, for all courses, change the button text from “Buy Now” → “Enroll Now”.
+
+Temporarily unlink or disable the payment integration for these buttons.
+
+Behavior:
+
+When a user clicks “Enroll Now”, redirect them to the Signup Page.
+
+Once the user successfully completes signup:
+
+Automatically redirect them to the specific course page they were trying to enroll in.
+
+Example Flow:
+➡ User clicks “Enroll Now” on Cisco CCNA → goes to Signup Page → after signup → redirected to Cisco CCNA Course Page.
+
+2️⃣ After Signup Completion
+
+Once signup is complete, change the button on the Home Page (and any course listing) to dynamically show “Buy Now” instead of “Enroll Now”.
+
+The “Buy Now” button will be reconnected to the existing payment modal / Razorpay integration.
+
+3️⃣ Login Removal + Free Browsing
+
+Completely remove the login requirement when the user enters the website.
+
+When a user visits the website:
+
+They can browse all pages, courses, and content freely without any login or restriction.
+
+Only when the user clicks “Enroll Now”, show the Signup Page.
+
+After signup → redirect to the selected course page.
+
+Once logged in → show the “Buy Now” button and enable payment.
+
+4️⃣ UI/UX Consistency
+
+Keep all existing styling, animations, and layout exactly the same.
+
+The “Enroll Now” button should look identical to the previous “Buy Now” button.
+
+Ensure redirects and state updates work without page reloads or UI breaks.
+
+5️⃣ Technical Notes
+
+Use useState or localStorage to store:
+
+User signup status.
+
+The specific course ID or slug clicked before signup.
+
+Redirect logic must remember which course was clicked and open that course page after signup.
+
+Do not touch any other components, payment logic, or routes.
+
+✅ Summary
+
+Login removed.
+
+Free browsing for all users.
+
+“Buy Now” → “Enroll Now” (no payment link).
+
+Click “Enroll Now” → Signup → Redirect to course.
+
+After signup → “Buy Now” reappears and links to payment.
+
+No layout, design, or code removal beyond this scope.
