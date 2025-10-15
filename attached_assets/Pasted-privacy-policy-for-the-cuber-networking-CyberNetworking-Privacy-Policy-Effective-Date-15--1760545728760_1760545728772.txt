@@ -1,0 +1,120 @@
+privacy policy for the cuber networking 
+
+CyberNetworking – Privacy Policy
+
+Effective Date: [15/10/25]
+Last Updated: [15/10/25]
+
+Welcome to CyberNetworking (“we,” “our,” or “us”).
+Your privacy is important to us. This Privacy Policy explains how we collect, use, and protect your personal information when you use our platform.
+
+🔹 1. Information We Collect
+
+We collect personal information when you:
+
+Create an account or sign up (Name, Email, Contact Number, Country Code).
+
+Enroll in a course or make a payment (basic billing and transaction details).
+
+Use our website or contact our support team.
+
+We do not collect or store credit/debit card details — all payment processing is handled securely through our payment partner (Razorpay) in compliance with RBI and PCI-DSS standards.
+
+🔹 2. How We Use Your Information
+
+Your information is used to:
+
+Provide access to courses you purchase or enroll in.
+
+Maintain your user account and learning history.
+
+Improve our courses and website experience.
+
+Send transaction receipts, updates, and learning reminders.
+
+Comply with legal and regulatory requirements.
+
+🔹 3. Data Security
+
+We implement strict security measures to protect your data, including:
+
+Secure data storage using encrypted databases (e.g., MongoDB Atlas).
+
+Passwords stored using salted and hashed methods — not in plain text.
+
+Role-based access (only the admin has full database access).
+
+HTTPS encryption on all connections.
+
+We do not sell, trade, or rent your personal information to any third party.
+
+🔹 4. Content Protection & Usage Restrictions
+
+All course materials, including videos, PDFs, and text content, are protected by copyright.
+
+You may not:
+
+Download, record, share, or distribute any videos or course materials.
+
+Save or reuse content from the site for commercial purposes.
+
+Circumvent website protections to access paid content.
+
+Violation of these terms may result in suspension of your account without refund.
+
+Videos are streamed securely from Cloudflare R2 / protected cloud storage, and downloads are intentionally disabled to protect instructor and platform rights.
+
+🔹 5. Cookies & Analytics
+
+We use cookies and analytics tools to improve performance and user experience.
+These tools do not collect sensitive personal data and are used only to understand general usage patterns.
+
+🔹 6. Third-Party Services
+
+Our platform integrates secure third-party services such as:
+
+Razorpay for payments.
+
+Cloudflare R2 for secure video hosting.
+
+MongoDB Atlas for encrypted data storage.
+
+Each third party follows its own privacy and security policies.
+
+🔹 7. User Rights
+
+You have the right to:
+
+Access or update your personal details from your profile page.
+
+Request deletion of your account and associated data.
+
+Contact support for privacy or data-related concerns.
+
+🔹 8. Data Retention
+
+We retain your account and payment history for recordkeeping and compliance purposes.
+Inactive accounts may be archived but not deleted automatically to ensure course re-access.
+
+🔹 9. Contact Us
+
+If you have any questions about this Privacy Policy or data usage, contact us at:
+📧 support@cybernetworgate.com
+
+📞 +91 [8297586033]
+
+🔹 10. Updates to This Policy
+
+We may update this Privacy Policy periodically. Changes will be posted on this page with the updated effective date. Continued use of the site implies acceptance of the updated terms.
+
+✅ Summary
+
+No video download / sharing / save allowed.
+
+All user data (login, enrollment, payments) stored securely in encrypted database.
+
+Payments handled safely through Razorpay.
+
+Data never shared with third parties.
+
+Users can access, update, or delete their personal information.

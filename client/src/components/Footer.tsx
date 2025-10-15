@@ -30,9 +30,9 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#" className="text-background/70 hover:text-background transition-colors" data-testid="footer-privacy">
+                <Link href="/privacy-policy" className="text-background/70 hover:text-background transition-colors" data-testid="footer-privacy">
                   Privacy Policy
-                </a>
+                </Link>
               </li>
               <li>
                 <a href="#" className="text-background/70 hover:text-background transition-colors" data-testid="footer-terms">

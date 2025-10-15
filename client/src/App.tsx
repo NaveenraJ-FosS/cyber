@@ -24,6 +24,7 @@ import MyCoursesPage from "./pages/MyCoursesPage";
 import ProfilePage from "./pages/ProfilePage";
 import ChangePasswordPage from "./pages/ChangePasswordPage";
 import TransactionPage from "./pages/TransactionPage";
+import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -103,6 +104,13 @@ function Router() {
           <>
             <Header />
             <FAQPage />
+            <Footer />
+          </>
+        </Route>
+        <Route path="/privacy-policy">
+          <>
+            <Header />
+            <PrivacyPolicyPage />
             <Footer />
           </>
         </Route>
