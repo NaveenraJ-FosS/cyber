@@ -104,12 +104,17 @@ export default function Header() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
-            <Link href="/" className="flex items-center space-x-2" data-testid="logo-link">
+            <Link href="/" className="flex items-center space-x-3" data-testid="logo-link">
               <img 
                 src={logoImage} 
                 alt="CyberNetworking Logo" 
-                className="h-10 w-auto object-contain"
+                className={`${location === '/' ? 'h-14 rounded-full' : 'h-10'} w-auto object-contain`}
               />
+              {location === '/' && (
+                <span className="font-bold text-black text-xl hidden sm:inline">
+                  CyberNetworking
+                </span>
+              )}
             </Link>
           </div>
 
