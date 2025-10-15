@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Search, ShoppingCart, User, Menu, X, Shield, UserCircle, Lock, CreditCard, LogOut } from 'lucide-react';
+import { Search, ShoppingCart, User, Menu, X, UserCircle, Lock, CreditCard, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import logoImage from '@assets/WhatsApp Image 2025-10-15 at 14.19.39_74cb688d_1760521612888.jpg';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -104,10 +105,11 @@ export default function Header() {
           {/* Logo */}
           <div className="flex items-center">
             <Link href="/" className="flex items-center space-x-2" data-testid="logo-link">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                <Shield className="h-6 w-6 text-primary-foreground" />
-              </div>
-              <span className="text-xl font-bold text-foreground">CyberNetworking</span>
+              <img 
+                src={logoImage} 
+                alt="CyberNetworking Logo" 
+                className="h-10 w-auto object-contain"
+              />
             </Link>
           </div>
 

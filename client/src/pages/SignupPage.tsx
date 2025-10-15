@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { UserPlus } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
+import logoImage from '@assets/WhatsApp Image 2025-10-15 at 14.19.39_74cb688d_1760521612888.jpg';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -82,6 +83,15 @@ export default function SignupPage() {
   return (
     <div className="min-h-screen gradient-hero py-16 flex items-center justify-center relative">
       <div className="max-w-md w-full mx-4">
+        {/* Logo centered above the form */}
+        <div className="flex justify-center mb-6">
+          <img 
+            src={logoImage} 
+            alt="CyberNetworking Logo" 
+            className="h-24 w-auto object-contain"
+          />
+        </div>
+        
         <Card className="shadow-xl">
           <CardHeader className="text-center">
             <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">

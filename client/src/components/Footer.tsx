@@ -1,6 +1,7 @@
 import { Link } from 'wouter';
-import { Shield, Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import { FaFacebook, FaTwitter, FaLinkedin, FaYoutube, FaInstagram } from 'react-icons/fa';
+import logoImage from '@assets/WhatsApp Image 2025-10-15 at 14.19.39_74cb688d_1760521612888.jpg';
 
 export default function Footer() {
   return (
@@ -9,10 +10,11 @@ export default function Footer() {
         <div className="grid md:grid-cols-4 gap-8 mb-8">
           <div>
             <div className="flex items-center space-x-2 mb-4">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                <Shield className="h-6 w-6 text-primary-foreground" />
-              </div>
-              <span className="text-xl font-bold">CyberNetworking</span>
+              <img 
+                src={logoImage} 
+                alt="CyberNetworking Logo" 
+                className="h-10 w-auto object-contain"
+              />
             </div>
             <p className="text-background/70 text-sm">
               Master IT, Security & Cloud Technologies with expert-led courses.
