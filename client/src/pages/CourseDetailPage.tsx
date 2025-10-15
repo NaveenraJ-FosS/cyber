@@ -23,6 +23,9 @@ import { useToast } from '@/hooks/use-toast';
 import type { Course } from '@shared/schema';
 
 export default function CourseDetailPage() {
+  // TEMP: Unlocked Start Learning button for testing – remove before production.
+  const devMode = true;
+  
   const params = useParams();
   const [, setLocation] = useLocation();
   const courseId = params.courseId as string;
@@ -234,7 +237,8 @@ export default function CourseDetailPage() {
                     <p className="text-muted-foreground mb-4">
                       Available in both Tamil & English
                     </p>
-                    {isPurchased ? (
+                    {/* TEMP: Unlocked Start Learning button for testing – remove before production. */}
+                    {isPurchased || devMode ? (
                       <Link href={`/learn/${courseId}`}>
                         <Button size="lg" data-testid="start-learning">
                           Start Learning
