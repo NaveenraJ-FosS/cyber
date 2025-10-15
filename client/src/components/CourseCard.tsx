@@ -7,6 +7,8 @@ import type { Course } from '@shared/schema';
 import { SiCisco } from 'react-icons/si';
 import { useCart } from '../context/CartContext';
 import { useToast } from '@/hooks/use-toast';
+import paloAltoLogo from '@assets/images_1760539567591.png';
+import fortinetLogo from '@assets/Webo.Fortinet-696x703_1760539577236.png';
 
 interface CourseCardProps {
   course: Course;
@@ -18,6 +20,18 @@ const getProviderIcon = (provider: string, iconName: string) => {
   switch (provider.toLowerCase()) {
     case 'cisco':
       return <SiCisco className="text-2xl text-primary" />;
+    case 'palo alto':
+      return <img src={paloAltoLogo} alt="Palo Alto" className="w-8 h-8 object-contain" />;
+    case 'fortinet':
+      return <img src={fortinetLogo} alt="Fortinet" className="w-8 h-8 object-contain" />;
+    case 'check point':
+      return <div className="w-8 h-8 bg-primary rounded flex items-center justify-center text-white text-sm font-bold">
+        CP
+      </div>;
+    case 'microsoft':
+      return <div className="w-8 h-8 bg-primary rounded flex items-center justify-center text-white text-sm font-bold">
+        M
+      </div>;
     default:
       return <div className="w-8 h-8 bg-primary rounded flex items-center justify-center text-white text-sm font-bold">
         {provider.charAt(0)}
