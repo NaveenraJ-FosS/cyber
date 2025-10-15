@@ -146,16 +146,6 @@ export default function CourseCard({ course, onPayment, showEnrollButton = false
             <span className="text-2xl font-bold text-foreground" data-testid={`price-${course.id}`}>
               ₹{course.price}
             </span>
-            {course.originalPrice && (
-              <>
-                <span className="text-sm text-muted-foreground line-through ml-2" data-testid={`original-price-${course.id}`}>
-                  ₹{course.originalPrice}
-                </span>
-                <span className="text-accent font-semibold ml-2" data-testid={`discount-${course.id}`}>
-                  {discount}% OFF
-                </span>
-              </>
-            )}
           </div>
         </div>
 
