@@ -75,7 +75,7 @@ export default function OnlineCoursesPage() {
         style={{ backgroundImage: `url(${onlineCourseBg})` }}
       >
         <div className="absolute inset-0 bg-black/60"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="w-full px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center">
             <div className="flex justify-center mb-4">
               <GraduationCap className="h-16 w-16 text-white drop-shadow-lg" />
@@ -97,7 +97,7 @@ export default function OnlineCoursesPage() {
 
       {/* Filter Bar */}
       <div className="bg-card border-b border-border sticky top-16 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div className="w-full px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex flex-wrap gap-2">
               {filterOptions.map((option) => (
@@ -130,7 +130,7 @@ export default function OnlineCoursesPage() {
       </div>
 
       {/* Courses Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {currentCourses.map((course: Course) => (
             <CourseCard

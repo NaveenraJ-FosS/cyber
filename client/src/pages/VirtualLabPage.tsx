@@ -22,7 +22,7 @@ export default function VirtualLabPage() {
     <div>
       {/* Hero Section */}
       <div className="gradient-hero text-primary-foreground py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="w-full px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4" data-testid="hero-title">
             Virtual Networking Lab
           </h1>
@@ -32,7 +32,7 @@ export default function VirtualLabPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-12">
         {/* Lab Actions */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           <Card className="hover:shadow-lg transition-shadow" data-testid="start-lab-card">

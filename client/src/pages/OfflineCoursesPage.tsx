@@ -102,7 +102,7 @@ export default function OfflineCoursesPage() {
         style={{ backgroundImage: `url(${virtualClassBg})` }}
       >
         <div className="absolute inset-0 bg-white/30"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <div className="w-full px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h1 className="text-4xl md:text-5xl font-bold mb-4 text-black drop-shadow-lg flex items-center justify-center gap-4" data-testid="hero-title">
             <Video className="w-12 h-12 text-black" />
             Upcoming Virtual Class Sessions
@@ -113,7 +113,7 @@ export default function OfflineCoursesPage() {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-12">
         {/* Features Section */}
         <Card className="mb-8" data-testid="features-card">
           <CardHeader>

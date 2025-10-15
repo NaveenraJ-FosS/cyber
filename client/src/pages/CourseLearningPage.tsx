@@ -113,7 +113,7 @@ export default function CourseLearningPage() {
     <div className="min-h-screen bg-background">
       {/* Header */}
       <div className="border-b bg-card">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div className="w-full px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <Link href="/">
@@ -143,7 +143,7 @@ export default function CourseLearningPage() {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-6">
         <div className="grid lg:grid-cols-[300px_1fr] gap-6">
           {/* Module List Sidebar */}
           <Card className="h-[calc(100vh-200px)] lg:sticky lg:top-6">

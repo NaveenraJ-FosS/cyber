@@ -110,7 +110,7 @@ export default function CourseDetailPage() {
     <div data-testid={`course-detail-${courseId}`}>
       {/* Hero Section */}
       <div className="gradient-hero text-primary-foreground py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
               <Button 
@@ -214,7 +214,7 @@ export default function CourseDetailPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
             {/* What You'll Learn */}

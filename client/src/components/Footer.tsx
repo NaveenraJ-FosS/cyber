@@ -6,7 +6,7 @@ import logoImage from '@assets/WhatsApp Image 2025-10-15 at 14.19.39_74cb688d_17
 export default function Footer() {
   return (
     <footer className="bg-foreground text-background py-12 mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-4 gap-8 mb-8">
           <div>
             <div className="flex items-center space-x-2 mb-4">
