@@ -30,7 +30,14 @@ function Router() {
   return (
     <div className="min-h-screen flex flex-col">
       <Switch>
-        <Route path="/" component={SignupPage} />
+        <Route path="/">
+          <>
+            <Header />
+            <HomePage />
+            <Footer />
+          </>
+        </Route>
+        <Route path="/signup" component={SignupPage} />
         <Route path="/login" component={LoginPage} />
         <Route path="/forgot-password" component={ForgotPasswordPage} />
         <Route path="/reset-password" component={ResetPasswordPage} />

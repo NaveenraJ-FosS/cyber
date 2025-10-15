@@ -94,7 +94,7 @@ export default function CourseDetailPage() {
         <div className="text-center">
           <h2 className="text-2xl font-bold mb-2">Course Not Found</h2>
           <p className="text-muted-foreground mb-4">The course you're looking for doesn't exist.</p>
-          <Link href="/home">
+          <Link href="/">
             <Button>Back to Courses</Button>
           </Link>
         </div>
@@ -116,7 +116,7 @@ export default function CourseDetailPage() {
               <Button 
                 variant="ghost" 
                 className="text-primary-foreground hover:bg-primary-foreground/20 mb-4 font-bold"
-                onClick={() => setLocation('/home')}
+                onClick={() => setLocation('/')}
                 data-testid="back-button"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />

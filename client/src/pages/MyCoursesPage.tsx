@@ -151,7 +151,7 @@ export default function MyCoursesPage() {
                       <p className="text-muted-foreground mb-6">
                         Browse our courses and add them to your cart to get started
                       </p>
-                      <Link href="/home">
+                      <Link href="/">
                         <Button>Browse Courses</Button>
                       </Link>
                     </CardContent>
@@ -257,7 +257,7 @@ export default function MyCoursesPage() {
                         >
                           Checkout
                         </Button>
-                        <Link href="/home">
+                        <Link href="/">
                           <Button variant="outline" className="w-full" data-testid="continue-shopping">
                             Continue Shopping
                           </Button>
@@ -299,7 +299,7 @@ export default function MyCoursesPage() {
                   <p className="text-muted-foreground mb-6">
                     You haven't enrolled in any courses yet. Start your learning journey today!
                   </p>
-                  <Link href="/home">
+                  <Link href="/">
                     <Button>Browse Courses</Button>
                   </Link>
                 </CardContent>

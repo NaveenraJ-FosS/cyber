@@ -63,7 +63,7 @@ export default function SignupPage() {
           title: "Account Created Successfully!",
           description: "Welcome to CyberNetworking. Redirecting to courses...",
         });
-        setLocation('/home');
+        setLocation('/');
       }
     },
     onError: (error) => {

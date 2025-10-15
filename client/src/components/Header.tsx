@@ -32,7 +32,7 @@ export default function Header() {
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    navigate('/');
   };
 
   // Filter courses based on search query
@@ -89,7 +89,7 @@ export default function Header() {
   }, []);
 
   const navigation = [
-    { name: 'Home', href: '/home' },
+    { name: 'Home', href: '/' },
     { name: 'Online Courses', href: '/online-courses' },
     { name: 'Offline Courses', href: '/offline-courses' },
     { name: 'Virtual Lab', href: '/virtual-lab' },
@@ -103,7 +103,7 @@ export default function Header() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
-            <Link href="/home" className="flex items-center space-x-2" data-testid="logo-link">
+            <Link href="/" className="flex items-center space-x-2" data-testid="logo-link">
               <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
                 <Shield className="h-6 w-6 text-primary-foreground" />
               </div>

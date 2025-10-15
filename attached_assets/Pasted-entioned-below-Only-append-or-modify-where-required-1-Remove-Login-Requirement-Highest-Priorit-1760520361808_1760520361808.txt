@@ -1,0 +1,66 @@
+entioned below. Only append or modify where required.
+
+1️⃣ Remove Login Requirement (Highest Priority)
+
+Completely remove any login requirement or restriction when users visit the website.
+
+When a user visits the site, they should be able to:
+
+Freely browse all pages, courses, and content without needing to log in.
+
+Do not delete the Signup functionality — it should remain for when users choose to enroll.
+
+Hide or disable any auto-login redirection on the home or landing page.
+
+Ensure all navigation, menus, and routes still function normally after this change.
+
+2️⃣ Home Page Button Update – “Enroll Now” Flow
+
+On the Home Page, for all courses, change the button text from “Buy Now” → “Enroll Now”.
+
+Temporarily unlink or disable the payment integration for these buttons.
+
+Behavior Flow:
+
+When the user clicks “Enroll Now”, redirect them to the Signup Page.
+
+After successful signup:
+
+Automatically redirect the user to the specific course page they clicked earlier.
+
+Example Flow:
+➡ User clicks “Enroll Now” on Cisco CCNA → goes to Signup Page → after signup → redirected to Cisco CCNA Course Page.
+
+3️⃣ After Signup Completion
+
+Once signup is complete, update the button on the Home Page (and any course listing) to dynamically show “Buy Now” instead of “Enroll Now”.
+
+Reconnect the “Buy Now” button to the existing payment modal / Razorpay integration for that specific course.
+
+4️⃣ UI/UX Consistency
+
+Keep all existing styles, hover effects, layouts, and animations the same.
+
+The new “Enroll Now” button should visually match the old “Buy Now” button (font, color, size, spacing).
+
+Ensure smooth transition without reloading or breaking the UI.
+
+5️⃣ Technical Implementation Notes
+
+Use React useState or localStorage to remember:
+
+User signup status.
+
+Which course was clicked before signup.
+
+After signup, automatically redirect the user to that course’s page.
+
+Avoid modifying unrelated components, pages, or payment logic.
+
+✅ Summary of Changes
+Step	Feature	Description
+1	Login Removal	Allow free browsing for all users, remove login requirement
+2	Button Text Change	“Buy Now” → “Enroll Now” (no payment link yet)
+3	Signup Redirection	Click “Enroll Now” → Signup → Redirect to course
+4	Post-Signup Action	Show “Buy Now” again → connect to payment modal
+5	UI Consistency	Keep design/layout intact

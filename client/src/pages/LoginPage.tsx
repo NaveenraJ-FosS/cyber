@@ -61,7 +61,7 @@ export default function LoginPage() {
           title: "Login Successful!",
           description: `Welcome back, ${data.user.name}`,
         });
-        setLocation('/home');
+        setLocation('/');
       }
     },
     onError: (error) => {

@@ -82,7 +82,7 @@ export default function CourseCard({ course, onPayment, showEnrollButton = false
       // Save course ID for after signup
       localStorage.setItem('pendingCourseId', course.id);
       // Redirect to signup
-      window.location.href = '/';
+      window.location.href = '/signup';
     } else {
       onPayment(course);
     }
