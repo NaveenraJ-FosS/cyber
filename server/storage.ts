@@ -478,13 +478,23 @@ export class MemStorage implements IStorage {
     allCourses.forEach(courseId => {
       for (let i = 1; i <= 20; i++) {
         const moduleId = `${courseId}-module-${i}`;
+        
+        // Special handling for Power BI Module 1 - uploaded video
+        let videoPathEnglish = `/assets/videos/${courseId}/module${i}_en.mp4`;
+        let videoPathTamil = `/assets/videos/${courseId}/module${i}_ta.mp4`;
+        
+        if (courseId === 'power-bi' && i === 1) {
+          videoPathEnglish = '/videos/powerbi-module1-intro.mp4';
+          videoPathTamil = '/videos/powerbi-module1-intro.mp4';
+        }
+        
         const module: CourseModule = {
           id: moduleId,
           courseId: courseId,
           moduleNumber: i,
           title: `Module ${i}: ${this.getModuleTitle(courseId, i)}`,
-          videoPathEnglish: `/assets/videos/${courseId}/module${i}_en.mp4`,
-          videoPathTamil: `/assets/videos/${courseId}/module${i}_ta.mp4`,
+          videoPathEnglish: videoPathEnglish,
+          videoPathTamil: videoPathTamil,
           duration: `${15 + Math.floor(Math.random() * 30)} min`
         };
         this.courseModules.set(moduleId, module);
@@ -542,6 +552,13 @@ export class MemStorage implements IStorage {
         'SSL-VPN Configuration', 'IPsec VPN Setup', 'SD-WAN Features', 'Security Profiles',
         'Web Filtering', 'Application Control', 'IPS & Antivirus', 'SSL Inspection',
         'HA Configuration', 'Logging Setup', 'Performance Tuning', 'Advanced Troubleshooting'
+      ],
+      'power-bi': [
+        'Introduction to Power BI Desktop', 'Power Query Editor Basics', 'Data Transformation Techniques', 'Data Source Connections',
+        'Star Schema Design', 'Relationships & Cardinality', 'DAX Fundamentals', 'Calculated Columns & Measures',
+        'Time Intelligence Functions', 'Visualization Basics', 'Interactive Dashboards', 'Custom Visuals',
+        'Power BI Service Setup', 'Publishing Reports', 'Row-Level Security', 'Sharing & Collaboration',
+        'Power BI Mobile', 'Real-time Dashboards', 'Advanced DAX Patterns', 'PL-300 Exam Preparation'
       ]
     };
     
@@ -954,13 +971,23 @@ export class MongoDBStorage implements IStorage {
     allCourses.forEach(course => {
       for (let i = 1; i <= 20; i++) {
         const moduleId = `${course.id}-module-${i}`;
+        
+        // Special handling for Power BI Module 1 - uploaded video
+        let videoPathEnglish = `/assets/videos/${course.id}/module${i}_en.mp4`;
+        let videoPathTamil = `/assets/videos/${course.id}/module${i}_ta.mp4`;
+        
+        if (course.id === 'power-bi' && i === 1) {
+          videoPathEnglish = '/videos/powerbi-module1-intro.mp4';
+          videoPathTamil = '/videos/powerbi-module1-intro.mp4';
+        }
+        
         modules.push({
           id: moduleId,
           courseId: course.id,
           moduleNumber: i,
           title: `Module ${i}: ${this.getModuleTitle(course.id, i)}`,
-          videoPathEnglish: `/assets/videos/${course.id}/module${i}_en.mp4`,
-          videoPathTamil: `/assets/videos/${course.id}/module${i}_ta.mp4`,
+          videoPathEnglish: videoPathEnglish,
+          videoPathTamil: videoPathTamil,
           duration: `${15 + Math.floor(Math.random() * 30)} min`
         });
       }
@@ -1021,6 +1048,13 @@ export class MongoDBStorage implements IStorage {
         'SSL-VPN Configuration', 'IPsec VPN Setup', 'SD-WAN Features', 'Security Profiles',
         'Web Filtering', 'Application Control', 'IPS & Antivirus', 'SSL Inspection',
         'HA Configuration', 'Logging Setup', 'Performance Tuning', 'Advanced Troubleshooting'
+      ],
+      'power-bi': [
+        'Introduction to Power BI Desktop', 'Power Query Editor Basics', 'Data Transformation Techniques', 'Data Source Connections',
+        'Star Schema Design', 'Relationships & Cardinality', 'DAX Fundamentals', 'Calculated Columns & Measures',
+        'Time Intelligence Functions', 'Visualization Basics', 'Interactive Dashboards', 'Custom Visuals',
+        'Power BI Service Setup', 'Publishing Reports', 'Row-Level Security', 'Sharing & Collaboration',
+        'Power BI Mobile', 'Real-time Dashboards', 'Advanced DAX Patterns', 'PL-300 Exam Preparation'
       ]
     };
     
