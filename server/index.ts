@@ -48,11 +48,16 @@ app.use((req, res, next) => {
 });
 
 (async () => {
-  // Initialize storage (MongoDB or fallback to in-memory)
-  const initializedStorage = await createStorage();
-  setStorage(initializedStorage);
-  
-  const server = await registerRoutes(app);
+  try {
+    console.log('🚀 Starting server initialization...');
+    
+    // Initialize storage (MongoDB or fallback to in-memory)
+    const initializedStorage = await createStorage();
+    setStorage(initializedStorage);
+    console.log('✅ Storage initialized');
+    
+    const server = await registerRoutes(app);
+    console.log('✅ Routes registered');
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
@@ -71,16 +76,17 @@ app.use((req, res, next) => {
     serveStatic(app);
   }
 
-  // ALWAYS serve the app on the port specified in the environment variable PORT
-  // Other ports are firewalled. Default to 5000 if not specified.
-  // this serves both the API and the client.
-  // It is the only port that is not firewalled.
-  const port = parseInt(process.env.PORT || '5000', 10);
-  server.listen({
-    port,
-    host: "0.0.0.0",
-    reusePort: true,
-  }, () => {
-    log(`serving on port ${port}`);
-  });
+    // ALWAYS serve the app on the port specified in the environment variable PORT
+    // Other ports are firewalled. Default to 5000 if not specified.
+    // this serves both the API and the client.
+    // It is the only port that is not firewalled.
+    const port = parseInt(process.env.PORT || '5000', 10);
+    const host = process.env.HOST || '127.0.0.1';
+    server.listen(port, host, () => {
+      log(`serving on ${host}:${port}`);
+    });
+  } catch (error) {
+    console.error('❌ Server startup failed:', error);
+    process.exit(1);
+  }
 })();
